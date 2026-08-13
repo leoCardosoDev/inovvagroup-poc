@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#ffffff" name="theme-color"/>
+  <meta content="Design system institucional da Inovva Group: fundamentos, componentes e movimento." name="description"/>
+  <title>Inovva Group — Design System</title>
+
+  <!-- Fontes locais já presentes nas referências: Manrope, Inter e Geist Mono -->
+  <link href="../../temp/referencias/white-medical/assets/css2_9b8bf743d4a8.css" rel="stylesheet"/>
+  <link href="../../temp/referencias/white-medical/assets/css2_19fd9cc6b396.css" rel="stylesheet"/>
+  <link href="../../temp/referencias/white-medical/assets/css2_62759cd015bd.css" rel="stylesheet"/>
+
+  <!-- CSS original da referência-base AI SaaS -->
+  <link href="../../temp/referencias/ai-saas-landing-27.aura.build/assets/css/tailwind.css" rel="stylesheet"/>
+  <link href="../../temp/referencias/ai-saas-landing-27.aura.build/assets/css/typography.css" rel="stylesheet"/>
+  <link href="../../temp/referencias/ai-saas-landing-27.aura.build/assets/css/animations.css" rel="stylesheet"/>
+  <link href="../../temp/referencias/ai-saas-landing-27.aura.build/assets/css/offline-fix.css" rel="stylesheet"/>
+
+  <!-- CSS original da referência White Medical: grid, beams, reveal e marquee -->
+  <link href="../../temp/referencias/white-medical/assets/css/design-system.css" rel="stylesheet"/>
+
+  <!-- Runtimes originais das referências -->
+  <script src="../../temp/referencias/ai-saas-landing-27.aura.build/assets/176e894661aa9cdc_3.4.17"></script>
+  <script src="../../temp/referencias/ai-saas-landing-27.aura.build/assets/3fb12af853a359d4_lucide.min.js"></script>
+  <script src="../../temp/referencias/white-medical/assets/iconify_654a1ef798a3.js"></script>
+  <script src="../../temp/referencias/ai-saas-landing-27.aura.build/assets/js/supabase-firewall.js"></script>
+</head>
+<body class="bg-white text-[#02041D] min-h-screen w-full selection:bg-[#439FE2]/20 selection:text-[#02041D] relative overflow-x-hidden antialiased">
+
+  <!-- Menu móvel: comportamento fornecido pelo interactions.js da referência médica -->
+  <div class="fixed inset-0 z-[80] bg-white/95 backdrop-blur-xl hidden-menu flex flex-col pt-28 px-7 border-b border-[#02041D]/10" id="mobile-menu">
+    <button aria-label="Fechar menu" class="absolute top-7 right-6 text-[#1E2B34]/60 hover:text-[#02041D] transition-colors" id="close-menu">
+      <span class="iconify w-8 h-8" data-icon="solar:close-circle-linear"></span>
+    </button>
+    <img alt="Inovva Group" class="w-36 h-auto mb-12" src="assets/inovva-logo-dark.png"/>
+    <nav aria-label="Navegação móvel" class="flex flex-col gap-0 text-2xl font-semibold tracking-tight font-manrope">
+      <a class="py-5 border-b border-[#02041D]/10 hover:text-[#439FE2] transition-colors" href="#tipografia">Tipografia</a>
+      <a class="py-5 border-b border-[#02041D]/10 hover:text-[#439FE2] transition-colors" href="#cores">Cores</a>
+      <a class="py-5 border-b border-[#02041D]/10 hover:text-[#439FE2] transition-colors" href="#componentes">Componentes</a>
+      <a class="py-5 border-b border-[#02041D]/10 hover:text-[#439FE2] transition-colors" href="#movimento">Movimento</a>
+    </nav>
+    <p class="mt-auto mb-10 text-xs font-geist-mono uppercase tracking-[0.18em] text-[#1E2B34]/[0.55]">Sistema institucional · v1.0</p>
+  </div>
+
+  <!-- Fundo ambiente branco com arquitetura técnica -->
+  <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <div class="absolute top-[-18rem] right-[-15rem] w-[48rem] h-[48rem] bg-[#439FE2]/10 rounded-full blur-[130px] opacity-80"></div>
+    <div class="absolute top-[45vh] left-[-18rem] w-[36rem] h-[36rem] bg-[#60AFD4]/10 rounded-full blur-[110px] opacity-60"></div>
+  </div>
+  <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none hidden lg:block h-screen">
+    <div class="grid-line-v" style="left: var(--gx-1)"></div>
+    <div class="grid-line-v" style="left: var(--gx-2)"><div class="beam-v" style="animation: beam-v 8s infinite 1s; --beam-color: #439FE2;"></div></div>
+    <div class="grid-line-v" style="left: var(--gx-3)"><div class="beam-v" style="animation: beam-v 9s infinite 4s; --beam-color: #60AFD4;"></div></div>
+    <div class="grid-line-v" style="left: var(--gx-4)"></div>
+    <div class="grid-line-h" style="top: var(--gy-1)"></div>
+    <div class="grid-line-h" style="top: 62vh"></div>
+  </div>
+
+  <!-- Navegação principal -->
+  <header class="sticky top-0 z-50 w-full h-[80px] lg:h-[96px] flex items-center justify-between px-6 lg:px-[6%] border-b border-[#02041D]/[0.07] bg-white/75 backdrop-blur-xl animate-header-intro">
+    <a class="flex items-center select-none" href="#inicio">
+      <img alt="Inovva Group" class="w-36 lg:w-44 h-auto object-contain" src="assets/inovva-logo-dark.png"/>
+    </a>
+    <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#1E2B34]/[0.65]">
+      <a class="hover:text-[#02041D] transition-colors" href="#fundamentos">Fundamentos</a>
+      <a class="hover:text-[#02041D] transition-colors" href="#tipografia">Tipografia</a>
+      <a class="hover:text-[#02041D] transition-colors" href="#cores">Cores</a>
+      <a class="hover:text-[#02041D] transition-colors" href="#componentes">Componentes</a>
+      <a class="hover:text-[#02041D] transition-colors" href="#movimento">Movimento</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a class="hidden sm:inline-flex group items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#02041D] text-white text-[11px] font-semibold uppercase tracking-[0.14em] shadow-[0_12px_34px_rgba(2,4,29,0.2)] hover:shadow-[0_16px_42px_rgba(67,159,226,0.28)] hover:-translate-y-0.5 transition-all" href="#componentes">
+        Explorar sistema
+        <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#439FE2] group-hover:rotate-[-45deg] transition-all duration-300">
+          <i class="w-4 h-4" data-lucide="arrow-up-right"></i>
+        </span>
+      </a>
+      <button aria-label="Abrir menu" class="md:hidden w-11 h-11 rounded-full border border-[#02041D]/10 flex items-center justify-center text-[#02041D]" id="open-menu">
+        <span class="iconify w-6 h-6" data-icon="solar:hamburger-menu-linear"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero / primeira dobra -->
+    <section class="relative min-h-[calc(100vh-80px)] lg:min-h-[calc(100vh-96px)] overflow-hidden flex items-stretch" id="inicio">
+      <div aria-hidden="true" class="absolute inset-0 animate-bg-intro">
+        <div class="absolute inset-0 bg-gradient-to-br from-white via-white to-[#F4F7F8]"></div>
+        <div class="absolute left-[6%] right-[6%] top-[20%] h-px bg-gradient-to-r from-transparent via-[#439FE2]/30 to-transparent"></div>
+        <div class="absolute right-[6%] top-[20%] bottom-[9%] w-px bg-gradient-to-b from-[#439FE2]/40 via-[#439FE2]/10 to-transparent"></div>
+        <div class="absolute -right-28 top-12 w-[42rem] h-[42rem] rounded-full border border-[#439FE2]/10"></div>
+        <div class="absolute -right-8 top-36 w-[31rem] h-[31rem] rounded-full border border-[#439FE2]/10"></div>
+        <div class="absolute right-32 top-64 w-[18rem] h-[18rem] rounded-full border border-[#60AFD4]/[0.15]"></div>
+      </div>
+      <div aria-hidden="true" class="absolute -left-2 top-[14%] text-[25vw] lg:text-[18vw] font-bold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(67,159,226,0.10)] font-manrope select-none animate-title-intro">INOVVA</div>
+
+      <div class="relative w-full max-w-[1600px] mx-auto px-6 lg:px-[6%] grid grid-cols-1 lg:grid-cols-12 gap-8 pt-14 lg:pt-12 pb-10 lg:pb-0">
+        <div class="lg:col-span-7 flex flex-col justify-center relative z-20 lg:pb-16">
+          <div class="animate-title-intro inline-flex self-start items-center gap-3 border border-[#439FE2]/20 bg-white/75 backdrop-blur-md rounded-full px-3 py-2 mb-8 shadow-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#439FE2] opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#439FE2]"></span>
+            </span>
+            <span class="text-[10px] font-geist-mono font-medium uppercase tracking-[0.18em] text-[#1E2B34]/70">Design System Institucional · 01</span>
+          </div>
+
+          <h1 class="font-manrope font-bold text-[clamp(3.2rem,7vw,7.6rem)] leading-[0.9] tracking-[-0.06em] text-[#02041D] max-w-6xl animate-title-intro">
+            Estrutura para captar.
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#02041D] via-[#3F8BB3] to-[#60AFD4]">Clareza para crescer.</span>
+          </h1>
+          <p class="mt-8 max-w-2xl text-base md:text-xl leading-relaxed text-[#1E2B34]/[0.65] animate-subtitle-intro">
+            Um sistema visual premium, preciso e humano para transformar estratégia em experiências digitais claras — da primeira impressão à decisão.
+          </p>
+
+          <div class="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4 animate-btn-intro">
+            <a class="group inline-flex items-center justify-center gap-5 bg-[#02041D] text-white pl-7 pr-2.5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] shadow-[0_18px_50px_rgba(2,4,29,0.24)] hover:shadow-[0_20px_58px_rgba(67,159,226,0.34)] hover:-translate-y-1 transition-all duration-300" href="#fundamentos">
+              Ver fundamentos
+              <span class="w-10 h-10 rounded-full bg-[#439FE2] flex items-center justify-center group-hover:scale-110 group-hover:rotate-[-45deg] transition-all duration-300">
+                <i class="w-4 h-4" data-lucide="arrow-down-right"></i>
+              </span>
+            </a>
+            <a class="group inline-flex items-center gap-3 px-6 py-4 rounded-full border border-[#02041D]/10 bg-white/70 backdrop-blur text-xs font-semibold uppercase tracking-[0.14em] text-[#02041D] hover:border-[#439FE2]/50 hover:bg-[#439FE2]/5 transition-all" href="#componentes">
+              Componentes
+              <i class="w-4 h-4 text-[#439FE2] group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="mt-12 pt-6 border-t border-[#02041D]/10 flex flex-wrap gap-x-10 gap-y-4 animate-subtitle-intro">
+            <div>
+              <span class="block font-geist-mono text-[10px] uppercase tracking-[0.16em] text-[#1E2B34]/[0.45] mb-1">Base</span>
+              <span class="text-sm font-semibold">White editorial</span>
+            </div>
+            <div>
+              <span class="block font-geist-mono text-[10px] uppercase tracking-[0.16em] text-[#1E2B34]/[0.45] mb-1">Direção</span>
+              <span class="text-sm font-semibold">Arquitetura + capital</span>
+            </div>
+            <div>
+              <span class="block font-geist-mono text-[10px] uppercase tracking-[0.16em] text-[#1E2B34]/[0.45] mb-1">Movimento</span>
+              <span class="text-sm font-semibold">Preciso e discreto</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 min-h-[600px] lg:min-h-0 relative flex items-end justify-center animate-bg-intro">
+          <div class="absolute inset-x-0 top-[8%] bottom-[7%] rounded-t-[16rem] rounded-b-[2rem] bg-gradient-to-b from-[#F4F7F8] via-white to-[#439FE2]/10 border border-[#02041D]/[0.07] shadow-[0_35px_80px_rgba(15,27,36,0.12)] overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_65%_28%,rgba(96,175,212,0.28),transparent_38%)]"></div>
+            <div class="absolute left-0 right-0 top-[68%] h-px bg-[#439FE2]/[0.35]">
+              <div class="beam-h" style="animation: beam-h 6s infinite; --beam-color: #439FE2;"></div>
+            </div>
+            <div class="absolute left-[22%] top-0 bottom-0 w-px bg-[#02041D]/[0.06]"></div>
+          </div>
+          <img alt="Maicon Matos, Arquiteto de Negócios da Inovva Group" class="relative z-10 h-[560px] lg:h-[77vh] max-h-[790px] w-auto max-w-full object-contain object-bottom drop-shadow-[0_30px_35px_rgba(2,4,29,0.22)] transition-transform duration-1000 hover:scale-[1.02]" src="assets/maicon-crossed-arms.png"/>
+
+          <div class="absolute z-20 left-0 lg:-left-8 top-[27%] bg-white/[0.85] backdrop-blur-xl border border-[#02041D]/10 rounded-2xl p-4 shadow-[0_20px_60px_rgba(2,4,29,0.12)] animate-subtitle-intro">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#439FE2]/10 text-[#3F8BB3] flex items-center justify-center">
+                <i class="w-5 h-5" data-lucide="scan-line"></i>
+              </div>
+              <div>
+                <span class="block font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#1E2B34]/[0.45]">Princípio 01</span>
+                <span class="block text-sm font-semibold mt-0.5">Clareza decisória</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute z-20 right-0 bottom-[12%] w-[230px] bg-[#02041D]/95 text-white backdrop-blur-xl rounded-2xl p-5 shadow-[0_24px_70px_rgba(2,4,29,0.3)] animate-btn-intro group hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-8">
+              <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-white/50">Direção / 06</span>
+              <span class="w-2 h-2 rounded-full bg-[#60AFD4] shadow-[0_0_18px_rgba(96,175,212,0.8)]"></span>
+            </div>
+            <p class="font-manrope font-semibold text-xl leading-tight">Estratégia que acompanha a execução.</p>
+            <div class="mt-5 h-px bg-white/10 overflow-hidden"><div class="beam-h" style="animation: beam-h 5s infinite; --beam-color: #60AFD4;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee de atributos -->
+    <section aria-label="Atributos da marca" class="relative z-20 border-y border-[#02041D]/10 bg-white/80 backdrop-blur overflow-hidden py-4">
+      <div class="mask-linear-fade overflow-hidden">
+        <div class="w-max flex items-center gap-10 animate-marquee font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#1E2B34]/[0.55]">
+          <span>Institucional</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Premium</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Sóbrio</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Contemporâneo</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Orientado a capital</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Humano</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Institucional</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Premium</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Sóbrio</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Contemporâneo</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Orientado a capital</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+          <span>Humano</span><span class="w-1.5 h-1.5 rounded-full bg-[#439FE2]"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fundamentos -->
+    <section class="relative py-24 lg:py-36 px-6 lg:px-[6%] bg-white" id="fundamentos">
+      <div class="max-w-[1600px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div class="lg:col-span-4 scroll-reveal">
+            <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#3F8BB3]">01 / Fundamentos</span>
+            <h2 class="font-manrope font-bold text-4xl lg:text-6xl tracking-[-0.045em] leading-[1] mt-5">Uma linguagem de <span class="text-[#A7B3B9]">decisão.</span></h2>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5" data-bento-grid>
+            <article class="group scroll-reveal delay-100 relative min-h-[310px] p-8 lg:p-10 rounded-2xl bg-[#02041D] text-white overflow-hidden shadow-[0_30px_70px_rgba(2,4,29,0.18)]">
+              <div class="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100" style="background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(67,159,226,0.22), transparent 42%);"></div>
+              <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full border border-white/10"></div>
+              <span class="relative font-geist-mono text-[10px] tracking-[0.18em] text-[#60AFD4]">A / ESTRUTURA</span>
+              <div class="relative mt-24">
+                <i class="w-8 h-8 text-[#60AFD4] mb-5" data-lucide="blocks"></i>
+                <h3 class="font-manrope text-2xl font-semibold">Arquitetura antes do ornamento.</h3>
+                <p class="mt-3 text-white/[0.58] leading-relaxed">Grid, hierarquia e respiro tornam a informação legível. Elementos técnicos sempre sustentam a narrativa.</p>
+              </div>
+            </article>
+            <article class="group scroll-reveal delay-200 relative min-h-[310px] p-8 lg:p-10 rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.07] overflow-hidden hover:bg-white hover:shadow-[0_24px_60px_rgba(15,27,36,0.10)] transition-all duration-500">
+              <div class="absolute top-0 bottom-0 left-[22%] w-px bg-[#439FE2]/[0.15]"><div class="beam-v" style="animation: beam-v 6s infinite; --beam-color: #439FE2;"></div></div>
+              <span class="relative font-geist-mono text-[10px] tracking-[0.18em] text-[#3F8BB3]">B / DIREÇÃO</span>
+              <div class="relative mt-24">
+                <i class="w-8 h-8 text-[#3F8BB3] mb-5 group-hover:rotate-12 transition-transform" data-lucide="move-up-right"></i>
+                <h3 class="font-manrope text-2xl font-semibold">A linha mostra avanço.</h3>
+                <p class="mt-3 text-[#1E2B34]/60 leading-relaxed">A Linha de Direção ciano conecta etapas, números e chamadas sem se tornar decoração gratuita.</p>
+              </div>
+            </article>
+            <article class="group scroll-reveal delay-200 md:col-span-2 relative min-h-[290px] p-8 lg:p-10 rounded-2xl border border-[#02041D]/[0.08] bg-white overflow-hidden hover:shadow-[0_24px_60px_rgba(15,27,36,0.10)] transition-all duration-500">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-end h-full">
+                <div>
+                  <span class="font-geist-mono text-[10px] tracking-[0.18em] text-[#3F8BB3]">C / CLAREZA</span>
+                  <h3 class="font-manrope font-semibold text-3xl lg:text-4xl tracking-tight mt-8">Poucas mensagens.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3F8BB3] to-[#60AFD4]">Grande precisão.</span></h3>
+                </div>
+                <p class="text-[#1E2B34]/60 leading-relaxed max-w-lg">Cada dobra deve responder uma pergunta, conduzir uma decisão e deixar evidente o próximo passo. Premium nasce da edição, não do excesso.</p>
+              </div>
+              <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#439FE2]/60 to-transparent"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tipografia -->
+    <section class="relative py-24 lg:py-36 bg-[#F4F7F8]/75 border-y border-[#02041D]/[0.06] overflow-hidden" id="tipografia">
+      <div class="absolute inset-0 pointer-events-none hidden lg:block">
+        <div class="absolute left-[6%] top-0 bottom-0 w-px bg-[#02041D]/[0.05]"></div>
+        <div class="absolute right-[6%] top-0 bottom-0 w-px bg-[#02041D]/[0.05]"></div>
+      </div>
+      <div class="relative max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="max-w-4xl scroll-reveal">
+          <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#3F8BB3]">02 / Tipografia</span>
+          <h2 class="font-manrope font-bold text-5xl lg:text-7xl tracking-[-0.055em] leading-[0.95] mt-5">Voz executiva.<br/><span class="text-[#A7B3B9]">Leitura sem ruído.</span></h2>
+          <p class="mt-7 max-w-2xl text-lg text-[#1E2B34]/60 leading-relaxed">Manrope articula autoridade; Inter preserva fluidez; IBM Plex Mono organiza evidências, dados e microinformação.</p>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <article class="scroll-reveal delay-100 rounded-2xl bg-white border border-[#02041D]/[0.07] p-7 hover:-translate-y-1 hover:shadow-xl transition-all">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#3F8BB3]">Display / Primary</span>
+            <div class="font-manrope font-bold text-5xl mt-8 tracking-[-0.05em]">Aa</div>
+            <h3 class="font-manrope font-bold text-xl mt-6">Manrope</h3>
+            <p class="text-sm text-[#1E2B34]/[0.55] mt-2 leading-relaxed">Títulos e chamadas · pesos 600–700 · fallback: Inter, Arial, sans-serif.</p>
+          </article>
+          <article class="scroll-reveal delay-200 rounded-2xl bg-white border border-[#02041D]/[0.07] p-7 hover:-translate-y-1 hover:shadow-xl transition-all">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#3F8BB3]">Body / Primary</span>
+            <div class="font-sans font-normal text-5xl mt-8 tracking-[-0.03em]">Aa</div>
+            <h3 class="font-manrope font-bold text-xl mt-6">Inter</h3>
+            <p class="text-sm text-[#1E2B34]/[0.55] mt-2 leading-relaxed">Textos e interface · pesos 400–600 · fallback: Arial, Helvetica, sans-serif.</p>
+          </article>
+          <article class="scroll-reveal delay-300 rounded-2xl bg-[#02041D] text-white p-7 hover:-translate-y-1 hover:shadow-xl transition-all">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">Data / Mono</span>
+            <div class="font-geist-mono font-medium text-5xl mt-8 tracking-[-0.03em]">01</div>
+            <h3 class="font-manrope font-bold text-xl mt-6">IBM Plex Mono</h3>
+            <p class="text-sm text-white/[0.55] mt-2 leading-relaxed">Dados e labels · peso 500 · fallback local: Geist Mono, Space Mono, monospace.</p>
+          </article>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-white border border-[#02041D]/[0.07] overflow-hidden scroll-reveal">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 p-5 bg-[#02041D] text-white font-geist-mono text-[9px] uppercase tracking-[0.16em]">
+            <span class="col-span-2">Papel / Amostra</span><span class="hidden lg:block">Fonte / Peso</span><span class="hidden lg:block">Tamanho / Linha</span><span class="hidden lg:block">Tracking / Case</span>
+          </div>
+          <div class="divide-y divide-[#02041D]/[0.06]">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center group hover:bg-[#439FE2]/[0.03] transition-colors">
+              <div class="lg:col-span-2 font-manrope font-bold text-[64px] lg:text-[72px] leading-[1.05] tracking-[-0.04em]">Heading 1</div><div class="text-sm text-[#1E2B34]/60">Manrope / 700</div><div class="font-geist-mono text-xs">72 / 76 px</div><div class="font-geist-mono text-xs">−0.04em / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center group hover:bg-[#439FE2]/[0.03] transition-colors">
+              <div class="lg:col-span-2 font-manrope font-bold text-[54px] lg:text-[60px] leading-[1.06] tracking-[-0.035em]">Heading 2</div><div class="text-sm text-[#1E2B34]/60">Manrope / 700</div><div class="font-geist-mono text-xs">60 / 64 px</div><div class="font-geist-mono text-xs">−0.035em / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center group hover:bg-[#439FE2]/[0.03] transition-colors">
+              <div class="lg:col-span-2 font-manrope font-semibold text-[44px] lg:text-[48px] leading-[1.12] tracking-[-0.03em]">Heading 3</div><div class="text-sm text-[#1E2B34]/60">Manrope / 600</div><div class="font-geist-mono text-xs">48 / 54 px</div><div class="font-geist-mono text-xs">−0.03em / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center group hover:bg-[#439FE2]/[0.03] transition-colors">
+              <div class="lg:col-span-2 font-manrope font-semibold text-4xl leading-[1.2] tracking-[-0.025em]">Heading 4</div><div class="text-sm text-[#1E2B34]/60">Manrope / 600</div><div class="font-geist-mono text-xs">36 / 43 px</div><div class="font-geist-mono text-xs">−0.025em / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center group hover:bg-[#439FE2]/[0.03] transition-colors">
+              <div class="lg:col-span-2 font-manrope font-semibold text-[28px] leading-9 tracking-[-0.02em]">Heading 5</div><div class="text-sm text-[#1E2B34]/60">Manrope / 600</div><div class="font-geist-mono text-xs">28 / 36 px</div><div class="font-geist-mono text-xs">−0.02em / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center group hover:bg-[#439FE2]/[0.03] transition-colors">
+              <div class="lg:col-span-2 font-manrope font-semibold text-[22px] leading-[30px] tracking-[-0.015em]">Heading 6</div><div class="text-sm text-[#1E2B34]/60">Manrope / 600</div><div class="font-geist-mono text-xs">22 / 30 px</div><div class="font-geist-mono text-xs">−0.015em / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center">
+              <div class="lg:col-span-2 text-lg leading-[30px]">Body large — argumentos de abertura e sínteses.</div><div class="text-sm text-[#1E2B34]/60">Inter / 400</div><div class="font-geist-mono text-xs">18 / 30 px</div><div class="font-geist-mono text-xs">0 / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center">
+              <div class="lg:col-span-2 text-base leading-[26px]">Body — leitura contínua e descrições de componentes.</div><div class="text-sm text-[#1E2B34]/60">Inter / 400</div><div class="font-geist-mono text-xs">16 / 26 px</div><div class="font-geist-mono text-xs">0 / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center">
+              <div class="lg:col-span-2 text-sm leading-[22px]">Body small — suporte e conteúdo auxiliar.</div><div class="text-sm text-[#1E2B34]/60">Inter / 400</div><div class="font-geist-mono text-xs">14 / 22 px</div><div class="font-geist-mono text-xs">0 / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center">
+              <div class="lg:col-span-2 text-xs leading-[18px] text-[#1E2B34]/60">Caption — fonte, data e contexto editorial.</div><div class="text-sm text-[#1E2B34]/60">Inter / 400</div><div class="font-geist-mono text-xs">12 / 18 px</div><div class="font-geist-mono text-xs">0.01em / sentence</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center">
+              <div class="lg:col-span-2 font-geist-mono font-medium text-[11px] leading-4 tracking-[0.14em] uppercase">Label — diagnóstico 01</div><div class="text-sm text-[#1E2B34]/60">IBM Plex Mono / 500</div><div class="font-geist-mono text-xs">11 / 16 px</div><div class="font-geist-mono text-xs">0.14em / uppercase</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 p-6 items-center">
+              <div class="lg:col-span-2 text-xs leading-[18px] text-[#1E2B34]/50">Helper — explique como preencher ou corrigir.</div><div class="text-sm text-[#1E2B34]/60">Inter / 400</div><div class="font-geist-mono text-xs">12 / 18 px</div><div class="font-geist-mono text-xs">0 / sentence</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-[#02041D]/[0.07] bg-white p-6 scroll-reveal delay-100">
+            <span class="font-geist-mono text-[9px] tracking-[0.18em] uppercase text-[#3F8BB3]">Carregamento</span>
+            <p class="mt-4 text-sm leading-relaxed text-[#1E2B34]/[0.65]">Manrope e Inter são carregadas por CSS local versionado. IBM Plex Mono permanece o token canônico; esta demonstração usa Geist Mono local como fallback.</p>
+          </div>
+          <div class="rounded-2xl border border-[#02041D]/[0.07] bg-white p-6 scroll-reveal delay-200">
+            <span class="font-geist-mono text-[9px] tracking-[0.18em] uppercase text-[#3F8BB3]">Fallback</span>
+            <p class="mt-4 text-sm leading-relaxed text-[#1E2B34]/[0.65]">Manrope → Inter → Arial. Inter → Arial → Helvetica. IBM Plex Mono → Geist Mono → Space Mono → monospace.</p>
+          </div>
+          <div class="rounded-2xl border border-[#02041D]/[0.07] bg-white p-6 scroll-reveal delay-300">
+            <span class="font-geist-mono text-[9px] tracking-[0.18em] uppercase text-[#3F8BB3]">Performance</span>
+            <p class="mt-4 text-sm leading-relaxed text-[#1E2B34]/[0.65]">Pré-carregar apenas 400, 500, 600 e 700 em produção; usar font-display: swap na etapa de empacotamento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sistema de cores -->
+    <section class="relative py-24 lg:py-36 bg-white overflow-hidden" id="cores">
+      <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4 scroll-reveal">
+            <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#3F8BB3]">03 / Sistema de cores</span>
+            <h2 class="font-manrope font-bold text-5xl lg:text-7xl tracking-[-0.055em] leading-[0.95] mt-5">Contraste com <span class="text-[#A7B3B9]">direção.</span></h2>
+            <p class="mt-7 text-lg text-[#1E2B34]/60 leading-relaxed">Navy ancora confiança. Branco amplia respiro. O azul entra como movimento, prova e ação — nunca como massa indiscriminada.</p>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-bento-grid>
+              <article class="group scroll-reveal delay-100 min-h-[340px] rounded-2xl bg-[#02041D] text-white p-7 flex flex-col justify-between relative overflow-hidden shadow-[0_28px_70px_rgba(2,4,29,0.22)]">
+                <div class="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity" style="background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(67,159,226,0.18), transparent 42%);"></div>
+                <div class="relative flex items-center justify-between"><span class="font-geist-mono text-[10px] uppercase tracking-[0.18em] text-white/50">Primary · Deep Ink</span><span class="w-3 h-3 rounded-full bg-[#439FE2]"></span></div>
+                <div class="relative">
+                  <div class="font-manrope text-6xl font-bold tracking-[-0.05em]">#02041D</div>
+                  <div class="mt-5 grid grid-cols-2 gap-3 text-xs text-white/[0.55] font-geist-mono"><span>rgb(2, 4, 29)</span><span>hsl(236, 87%, 6%)</span><span>AAA em branco</span><span>20.24 : 1</span></div>
+                </div>
+              </article>
+              <article class="group scroll-reveal delay-200 min-h-[340px] rounded-2xl bg-[#439FE2] text-[#02041D] p-7 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-white/20 blur-2xl group-hover:scale-125 transition-transform duration-700"></div>
+                <div class="relative font-geist-mono text-[10px] uppercase tracking-[0.18em] text-[#02041D]/60">Accent · Logo Blue</div>
+                <div class="relative">
+                  <div class="font-manrope text-6xl font-bold tracking-[-0.05em]">#439FE2</div>
+                  <div class="mt-5 grid grid-cols-2 gap-3 text-xs text-[#02041D]/60 font-geist-mono"><span>rgb(67, 159, 226)</span><span>hsl(205, 73%, 57%)</span><span>AAA sobre Ink</span><span>7.03 : 1</span></div>
+                </div>
+              </article>
+            </div>
+            <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-4">
+              <article class="scroll-reveal delay-100 rounded-2xl bg-[#1E2B34] text-white p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-white/50">Secondary</span><div><strong class="block font-manrope text-xl">#1E2B34</strong><span class="block mt-2 text-[10px] font-geist-mono text-white/50">rgb(30,43,52)<br/>hsl(205,27%,16%)</span></div></article>
+              <article class="scroll-reveal delay-200 rounded-2xl bg-[#0F1B24] text-white p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-white/50">Derived Ink</span><div><strong class="block font-manrope text-xl">#0F1B24</strong><span class="block mt-2 text-[10px] font-geist-mono text-white/50">rgb(15,27,36)<br/>hsl(206,41%,10%)</span></div></article>
+              <article class="scroll-reveal delay-300 rounded-2xl bg-[#60AFD4] text-[#02041D] p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#02041D]/[0.55]">Accent · Cyan Direction</span><div><strong class="block font-manrope text-xl">#60AFD4</strong><span class="block mt-2 text-[10px] font-geist-mono text-[#02041D]/[0.55]">rgb(96,175,212)<br/>hsl(199,57%,60%)</span></div></article>
+              <article class="scroll-reveal delay-300 rounded-2xl bg-[#3F8BB3] text-white p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-white/60">Decorative · Deep Blue</span><div><strong class="block font-manrope text-xl">#3F8BB3</strong><span class="block mt-2 text-[10px] font-geist-mono text-white/60">rgb(63,139,179)<br/>hsl(201,48%,47%)</span></div></article>
+              <article class="scroll-reveal delay-100 rounded-2xl bg-white text-[#02041D] border border-[#02041D]/10 p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#02041D]/[0.45]">Neutral · White</span><div><strong class="block font-manrope text-xl">#FFFFFF</strong><span class="block mt-2 text-[10px] font-geist-mono text-[#02041D]/[0.45]">rgb(255,255,255)<br/>hsl(0,0%,100%)</span></div></article>
+              <article class="scroll-reveal delay-200 rounded-2xl bg-[#F4F7F8] text-[#02041D] border border-[#02041D]/[0.05] p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#02041D]/[0.45]">Neutral · Soft White</span><div><strong class="block font-manrope text-xl">#F4F7F8</strong><span class="block mt-2 text-[10px] font-geist-mono text-[#02041D]/[0.45]">rgb(244,247,248)<br/>hsl(195,22%,96%)</span></div></article>
+              <article class="scroll-reveal delay-300 rounded-2xl bg-[#A7B3B9] text-[#02041D] p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#02041D]/50">Neutral · Steel Silver</span><div><strong class="block font-manrope text-xl">#A7B3B9</strong><span class="block mt-2 text-[10px] font-geist-mono text-[#02041D]/50">rgb(167,179,185)<br/>hsl(200,11%,69%)</span></div></article>
+              <article class="scroll-reveal delay-300 rounded-2xl bg-gradient-to-br from-[#02041D] via-[#1E2B34] to-[#3F8BB3] text-white p-5 min-h-[180px] flex flex-col justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-white/50">Capital Gradient</span><div><strong class="block font-manrope text-xl">Ink → Blue</strong><span class="block mt-2 text-[10px] font-geist-mono text-white/50">Hero escura / CTA<br/>não usar em texto longo</span></div></article>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <article class="scroll-reveal delay-100 rounded-2xl border border-[#02041D]/[0.07] bg-[#F4F7F8]/70 p-7">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#3F8BB3]">Opacidade</span>
+            <div class="mt-6 flex gap-2">
+              <span class="h-14 flex-1 bg-[#439FE2]/[0.05] rounded-lg border border-[#02041D]/5"></span><span class="h-14 flex-1 bg-[#439FE2]/10 rounded-lg"></span><span class="h-14 flex-1 bg-[#439FE2]/20 rounded-lg"></span><span class="h-14 flex-1 bg-[#439FE2]/40 rounded-lg"></span><span class="h-14 flex-1 bg-[#439FE2]/70 rounded-lg"></span>
+            </div>
+            <div class="mt-3 flex justify-between font-geist-mono text-[9px] text-[#1E2B34]/[0.45]"><span>05</span><span>10</span><span>20</span><span>40</span><span>70</span></div>
+            <p class="mt-5 text-sm text-[#1E2B34]/60 leading-relaxed">05–10 fundos; 20 bordas e glows; 40 elementos decorativos; 70 ícones e texto secundário.</p>
+          </article>
+          <article class="scroll-reveal delay-200 rounded-2xl border border-[#02041D]/[0.07] bg-white p-7">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#3F8BB3]">Regras contextuais</span>
+            <ul class="mt-6 space-y-3 text-sm text-[#1E2B34]/[0.65]">
+              <li class="flex gap-3"><span class="text-[#439FE2]">01</span><span>Texto principal: Ink; secundário: Graphite a 60–70%.</span></li>
+              <li class="flex gap-3"><span class="text-[#439FE2]">02</span><span>Hover: elevar contraste ou deslocar 1–4 px, nunca ambos em excesso.</span></li>
+              <li class="flex gap-3"><span class="text-[#439FE2]">03</span><span>Active: Ink 90%, escala 98% e feedback sem deslocar o layout.</span></li>
+              <li class="flex gap-3"><span class="text-[#439FE2]">04</span><span>Disabled: 40% de opacidade, cursor bloqueado e sem glow.</span></li>
+              <li class="flex gap-3"><span class="text-[#439FE2]">05</span><span>Logo Blue em branco é decorativo ou texto grande; não usar em corpo pequeno.</span></li>
+            </ul>
+          </article>
+          <article class="scroll-reveal delay-300 rounded-2xl border border-[#02041D]/[0.07] bg-[#02041D] text-white p-7">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">Feedback funcional</span>
+            <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
+              <span class="px-3 py-3 rounded-lg bg-[#067647] text-white">Success · #067647</span>
+              <span class="px-3 py-3 rounded-lg bg-[#B54708] text-white">Warning · #B54708</span>
+              <span class="px-3 py-3 rounded-lg bg-[#B42318] text-white">Error · #B42318</span>
+              <span class="px-3 py-3 rounded-lg bg-[#439FE2] text-[#02041D]">Info · #439FE2</span>
+            </div>
+            <p class="mt-5 text-sm text-white/[0.55] leading-relaxed">Cores utilitárias, restritas a estado e nunca usadas como identidade ou decoração.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Componentes -->
+    <section class="relative py-24 lg:py-36 bg-[#02041D] text-white overflow-hidden" id="componentes">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-60 right-[-10%] w-[50rem] h-[50rem] rounded-full bg-[#439FE2]/10 blur-[120px]"></div>
+        <div class="absolute inset-x-0 top-[22%] h-px bg-gradient-to-r from-transparent via-[#439FE2]/25 to-transparent"></div>
+        <div aria-hidden="true" class="absolute -left-8 top-16 text-[20vw] font-bold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.05)] font-manrope select-none">SYSTEM</div>
+      </div>
+      <div class="relative max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="max-w-4xl scroll-reveal">
+          <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#60AFD4]">04 / UI Components</span>
+          <h2 class="font-manrope font-bold text-5xl lg:text-7xl tracking-[-0.055em] leading-[0.95] mt-5">Componentes com <span class="text-transparent bg-clip-text bg-gradient-to-r from-white/[0.35] to-[#60AFD4]">intenção.</span></h2>
+          <p class="mt-7 max-w-2xl text-lg text-white/[0.55] leading-relaxed">Cada interação combina clareza de estado, movimento curto e feedback visual. O efeito conduz; nunca compete com a decisão.</p>
+        </div>
+
+        <!-- Buttons -->
+        <article class="mt-16 rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl overflow-hidden scroll-reveal">
+          <div class="p-7 lg:p-10 border-b border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div><span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.1 / Buttons</span><h3 class="font-manrope text-3xl font-semibold mt-3">Ação evidente, resposta imediata.</h3></div>
+            <p class="text-sm text-white/[0.45] max-w-md">Alturas 40 / 48 / 56 px · raio pill ou 12 px · label 11–13 px / 600 / uppercase · transição 200–300 ms.</p>
+          </div>
+          <div class="p-7 lg:p-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="rounded-2xl bg-white p-6 text-[#02041D] flex flex-col justify-between min-h-[210px] group">
+              <span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#1E2B34]/[0.45]">Primary / Default</span>
+              <button class="group/btn inline-flex self-start items-center gap-5 bg-[#02041D] text-white pl-6 pr-2 py-2 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] shadow-xl hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(67,159,226,0.28)] transition-all">
+                Avançar
+                <span class="w-9 h-9 rounded-full bg-[#439FE2] flex items-center justify-center group-hover/btn:rotate-[-45deg] transition-transform"><i class="w-4 h-4" data-lucide="arrow-up-right"></i></span>
+              </button>
+            </div>
+            <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-6 flex flex-col justify-between min-h-[210px]">
+              <span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-white/40">Secondary / Outline</span>
+              <button class="group inline-flex self-start items-center gap-3 px-6 py-4 rounded-full border border-white/25 text-[11px] font-semibold uppercase tracking-[0.14em] hover:bg-white hover:text-[#02041D] hover:border-white transition-all">
+                Conhecer método <i class="w-4 h-4 group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+              </button>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-[#3F8BB3] to-[#439FE2] p-6 text-[#02041D] flex flex-col justify-between min-h-[210px]">
+              <span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#02041D]/50">Accent / Direction</span>
+              <button class="group inline-flex self-start items-center gap-3 px-6 py-4 rounded-xl bg-white/90 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-lg hover:bg-white hover:scale-[1.03] transition-all">
+                Ver detalhes <i class="w-4 h-4 group-hover:rotate-45 transition-transform" data-lucide="plus"></i>
+              </button>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6 flex flex-col justify-between min-h-[210px]">
+              <span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-white/40">Disabled / Loading</span>
+              <button aria-disabled="true" class="inline-flex self-start items-center gap-3 px-6 py-4 rounded-full bg-white/10 text-white/[0.35] text-[11px] font-semibold uppercase tracking-[0.14em] cursor-not-allowed">
+                Processando <i class="w-4 h-4 animate-spin" data-lucide="loader-circle"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div class="mt-5 grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <!-- Inputs -->
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-7 lg:p-9 scroll-reveal delay-100">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.2 / Inputs</span>
+            <h3 class="font-manrope text-3xl font-semibold mt-3">Formulários que orientam.</h3>
+            <div class="mt-8 space-y-5">
+              <label class="block">
+                <span class="block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/[0.55] mb-2">Empresa</span>
+                <div class="group flex items-center gap-3 h-14 px-4 rounded-xl bg-white/[0.06] border border-white/[0.15] focus-within:border-[#60AFD4] focus-within:bg-white/[0.09] focus-within:shadow-[0_0_0_4px_rgba(96,175,212,0.10)] transition-all">
+                  <i class="w-4 h-4 text-white/[0.35] group-focus-within:text-[#60AFD4] transition-colors" data-lucide="building-2"></i>
+                  <input class="w-full bg-transparent border-0 outline-none text-sm text-white placeholder:text-white/25" placeholder="Nome da empresa" type="text"/>
+                </div>
+                <span class="block text-xs text-white/[0.35] mt-2">Use a razão ou o nome comercial.</span>
+              </label>
+              <label class="block">
+                <span class="block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-[#ff9b96] mb-2">E-mail corporativo · erro</span>
+                <div class="flex items-center gap-3 h-14 px-4 rounded-xl bg-[#B42318]/10 border border-[#ff8e87]/60 shadow-[0_0_0_4px_rgba(180,35,24,0.08)]">
+                  <i class="w-4 h-4 text-[#ff9b96]" data-lucide="mail"></i>
+                  <input aria-invalid="true" class="w-full bg-transparent border-0 outline-none text-sm text-white placeholder:text-white/25" value="nome@empresa" type="email"/>
+                  <i class="w-4 h-4 text-[#ff9b96]" data-lucide="circle-alert"></i>
+                </div>
+                <span class="block text-xs text-[#ffaaa5] mt-2">Informe um e-mail válido.</span>
+              </label>
+              <label class="block opacity-40">
+                <span class="block font-geist-mono text-[10px] uppercase tracking-[0.14em] text-white/[0.55] mb-2">Código · disabled</span>
+                <input class="w-full h-14 px-4 rounded-xl bg-white/[0.06] border border-white/[0.15] text-sm cursor-not-allowed" disabled value="IG-2026"/>
+              </label>
+            </div>
+            <p class="mt-7 pt-5 border-t border-white/10 text-xs text-white/40 leading-relaxed">Default: borda 15%. Focus: Cyan + ring 10%. Error: ícone + texto, nunca apenas cor. Disabled: 40% e sem interação.</p>
+          </article>
+
+          <!-- Cards -->
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-7 lg:p-9 scroll-reveal delay-200" data-bento-grid>
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.3 / Cards</span>
+            <h3 class="font-manrope text-3xl font-semibold mt-3">Conteúdo em camadas.</h3>
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="group relative min-h-[215px] rounded-2xl bg-white text-[#02041D] p-6 overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition-all duration-500">
+                <div class="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity" style="background: radial-gradient(300px circle at var(--mouse-x) var(--mouse-y), rgba(67,159,226,0.12), transparent 45%);"></div>
+                <i class="relative w-6 h-6 text-[#3F8BB3]" data-lucide="scan-search"></i>
+                <div class="relative mt-16"><span class="font-geist-mono text-[9px] text-[#3F8BB3] uppercase tracking-[0.14em]">01 / Diagnóstico</span><h4 class="font-manrope font-semibold text-xl mt-2">Entender antes de propor.</h4></div>
+              </div>
+              <div class="group relative min-h-[215px] rounded-2xl bg-gradient-to-br from-[#3F8BB3] to-[#439FE2] text-[#02041D] p-6 overflow-hidden hover:-translate-y-1 transition-all duration-500">
+                <div class="absolute -right-10 -top-10 w-32 h-32 border border-white/25 rounded-full group-hover:scale-125 transition-transform duration-700"></div>
+                <i class="relative w-6 h-6" data-lucide="chart-no-axes-combined"></i>
+                <div class="relative mt-16"><span class="font-geist-mono text-[9px] text-[#02041D]/[0.55] uppercase tracking-[0.14em]">02 / Valuation</span><h4 class="font-manrope font-semibold text-xl mt-2">Valor tornado legível.</h4></div>
+              </div>
+              <div class="sm:col-span-2 group relative min-h-[170px] rounded-2xl bg-white/[0.05] border border-white/10 p-6 overflow-hidden hover:bg-white/[0.08] transition-all">
+                <div class="absolute left-0 right-0 top-0 h-px"><div class="beam-h" style="animation: beam-h 5s infinite; --beam-color: #60AFD4;"></div></div>
+                <div class="flex items-end justify-between gap-6 h-full">
+                  <div><span class="font-geist-mono text-[9px] text-[#60AFD4] uppercase tracking-[0.14em]">03 / Execução</span><h4 class="font-manrope font-semibold text-xl mt-2">Acompanhamento que sustenta o avanço.</h4></div>
+                  <span class="w-12 h-12 shrink-0 rounded-full border border-white/[0.15] flex items-center justify-center group-hover:bg-[#439FE2] group-hover:text-[#02041D] transition-all"><i class="w-5 h-5" data-lucide="arrow-up-right"></i></span>
+                </div>
+              </div>
+            </div>
+            <p class="mt-7 pt-5 border-t border-white/10 text-xs text-white/40 leading-relaxed">Raio 16 px · padding 24–40 px · borda 7–10% · elevação apenas em hover · glow acompanha posição do cursor.</p>
+          </article>
+        </div>
+
+        <!-- Navbar / Sections -->
+        <div class="mt-5 grid grid-cols-1 xl:grid-cols-5 gap-5">
+          <article class="xl:col-span-3 rounded-3xl border border-white/10 bg-white/[0.04] p-7 lg:p-9 scroll-reveal delay-100">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.4 / Navbar</span>
+            <div class="mt-7 bg-white rounded-2xl text-[#02041D] overflow-hidden shadow-2xl">
+              <div class="h-[76px] px-5 lg:px-7 flex items-center justify-between border-b border-[#02041D]/[0.07] bg-white/80 backdrop-blur">
+                <img alt="Inovva Group" class="w-28" src="assets/inovva-logo-dark.png"/>
+                <div class="hidden sm:flex gap-5 text-xs text-[#1E2B34]/60"><span>Sobre</span><span>Método</span><span>Soluções</span></div>
+                <span class="w-9 h-9 rounded-full bg-[#02041D] text-white flex items-center justify-center"><i class="w-4 h-4" data-lucide="arrow-up-right"></i></span>
+              </div>
+              <div class="p-6 grid grid-cols-3 gap-3 font-geist-mono text-[9px] uppercase tracking-[0.14em] text-[#1E2B34]/[0.45]">
+                <span>Altura 76–96</span><span>Blur 16–24</span><span>Border 7%</span>
+              </div>
+            </div>
+            <p class="mt-6 text-xs text-white/40 leading-relaxed">Sticky após a hero; branco a 75–85%; logo oficial intacto; um único CTA primário. No mobile, overlay translúcido com navegação vertical.</p>
+          </article>
+          <article class="xl:col-span-2 rounded-3xl border border-white/10 bg-white/[0.04] p-7 lg:p-9 scroll-reveal delay-200">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.5 / Sections</span>
+            <div class="mt-7 space-y-3">
+              <div class="h-20 rounded-xl bg-white flex items-center px-5 text-[#02041D] text-xs font-geist-mono uppercase tracking-[0.14em]">Light / Editorial</div>
+              <div class="h-20 rounded-xl bg-[#F4F7F8] border border-white/10 flex items-center px-5 text-[#02041D] text-xs font-geist-mono uppercase tracking-[0.14em]">Soft / Evidence</div>
+              <div class="h-20 rounded-xl bg-gradient-to-r from-[#02041D] to-[#1E2B34] border border-white/10 flex items-center px-5 text-white text-xs font-geist-mono uppercase tracking-[0.14em]">Dark / Conversion</div>
+            </div>
+            <p class="mt-6 text-xs text-white/40 leading-relaxed">Padding vertical 96–144 px; max-width 1600 px; alternar densidade e contraste sem quebrar o fluxo das linhas.</p>
+          </article>
+        </div>
+
+        <!-- Modal, badges, tooltips -->
+        <div class="mt-5 grid grid-cols-1 xl:grid-cols-3 gap-5">
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-7 lg:p-9 scroll-reveal delay-100">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.6 / Modal</span>
+            <details class="group mt-7">
+              <summary class="list-none cursor-pointer inline-flex items-center gap-3 px-5 py-3.5 rounded-full bg-white text-[#02041D] text-[11px] font-semibold uppercase tracking-[0.14em] hover:-translate-y-0.5 transition-all">
+                Abrir demonstração <i class="w-4 h-4 group-open:rotate-45 transition-transform" data-lucide="plus"></i>
+              </summary>
+              <div class="mt-5 rounded-2xl bg-[#0F1B24] border border-white/[0.15] p-5 animate-reveal shadow-2xl">
+                <div class="flex items-start justify-between gap-5">
+                  <div><span class="font-geist-mono text-[9px] text-[#60AFD4] uppercase tracking-[0.14em]">Próximo passo</span><h4 class="font-manrope font-semibold text-xl mt-2">Vamos tornar a decisão clara?</h4></div>
+                  <span class="w-8 h-8 rounded-full border border-white/[0.15] flex items-center justify-center"><i class="w-4 h-4" data-lucide="x"></i></span>
+                </div>
+                <p class="mt-4 text-sm text-white/50 leading-relaxed">Conteúdo curto, uma ação principal e uma saída inequívoca.</p>
+              </div>
+            </details>
+            <p class="mt-6 text-xs text-white/40">Overlay Ink / 72% · painel até 560 px · foco preso · Escape fecha · entrada 240 ms.</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-7 lg:p-9 scroll-reveal delay-200">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.7 / Badges</span>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#439FE2]/[0.15] border border-[#439FE2]/30 text-[#8dcaf4] font-geist-mono text-[9px] uppercase tracking-[0.14em]"><span class="w-1.5 h-1.5 rounded-full bg-[#60AFD4]"></span>Em análise</span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/[0.15] text-white/70 font-geist-mono text-[9px] uppercase tracking-[0.14em]">Institucional</span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#067647]/20 border border-[#3da57c]/30 text-[#7ad3ad] font-geist-mono text-[9px] uppercase tracking-[0.14em]">Concluído</span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#B54708]/20 border border-[#d37b3d]/30 text-[#f0aa75] font-geist-mono text-[9px] uppercase tracking-[0.14em]">Atenção</span>
+            </div>
+            <p class="mt-8 text-xs text-white/40 leading-relaxed">Altura 24–28 px · label mono 500 · ícone ou ponto 6 px · sempre combinar cor com texto.</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-7 lg:p-9 scroll-reveal delay-300">
+            <span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">04.8 / Tooltips</span>
+            <div class="mt-10 flex items-center gap-5">
+              <span class="relative group/tip">
+                <button aria-describedby="tip-info" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#02041D] transition-all"><i class="w-5 h-5" data-lucide="info"></i></button>
+                <span id="tip-info" role="tooltip" class="absolute left-1/2 bottom-[calc(100%+12px)] -translate-x-1/2 w-max max-w-[220px] px-3 py-2 rounded-lg bg-white text-[#02041D] text-xs opacity-0 translate-y-2 pointer-events-none group-hover/tip:opacity-100 group-hover/tip:translate-y-0 transition-all shadow-xl">Informação contextual e objetiva.</span>
+              </span>
+              <p class="text-sm text-white/50">Passe o cursor no ícone.</p>
+            </div>
+            <p class="mt-8 text-xs text-white/40 leading-relaxed">Até 240 px · body-sm · 150 ms · abre por hover e foco · seta opcional · nunca esconder informação crítica.</p>
+          </article>
+        </div>
+
+        <!-- FAQ / accordion using referenced JS -->
+        <article class="mt-5 rounded-3xl border border-white/10 bg-white/[0.04] p-7 lg:p-10 scroll-reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div><span class="font-geist-mono text-[9px] uppercase tracking-[0.18em] text-[#60AFD4]">Comportamento / Accordion</span><h3 class="font-manrope text-3xl font-semibold mt-3">Dúvidas sem dispersão.</h3></div>
+            <div class="lg:col-span-2">
+              <div class="border-b border-white/10">
+                <button class="w-full py-5 flex items-center justify-between text-left group" data-faq-toggle><span class="font-manrope font-semibold">Quando usar fundo escuro?</span><i class="w-5 h-5 text-white/40 group-hover:text-[#60AFD4] group-hover:rotate-45 transition-all" data-lucide="plus"></i></button>
+                <div class="hidden pb-6 text-white/50 text-sm leading-relaxed animate-reveal">Em momentos de síntese, demonstração de alto contraste ou conversão. Não encadear múltiplas seções escuras sem respiro branco.</div>
+              </div>
+              <div class="border-b border-white/10">
+                <button class="w-full py-5 flex items-center justify-between text-left group" data-faq-toggle><span class="font-manrope font-semibold">Quanto movimento é suficiente?</span><i class="w-5 h-5 text-white/40 group-hover:text-[#60AFD4] group-hover:rotate-45 transition-all" data-lucide="plus"></i></button>
+                <div class="hidden pb-6 text-white/50 text-sm leading-relaxed animate-reveal">Uma animação dominante por componente. Backgrounds podem manter movimento lento; conteúdo entra uma vez e repousa.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ícones -->
+    <section class="relative py-24 lg:py-36 bg-white overflow-hidden" id="icones">
+      <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4 scroll-reveal">
+            <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#3F8BB3]">05 / Ícones</span>
+            <h2 class="font-manrope font-bold text-5xl lg:text-7xl tracking-[-0.055em] leading-[0.95] mt-5">Sinais, não <span class="text-[#A7B3B9]">ilustrações.</span></h2>
+            <p class="mt-7 text-lg text-[#1E2B34]/60 leading-relaxed">Lucide é a biblioteca principal. Solar via Iconify complementa apenas quando a semântica não existir no conjunto base.</p>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3" data-bento-grid>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-100"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="chart-no-axes-combined"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Growth</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-100"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="landmark"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Capital</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-200"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="scan-search"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Diagnóstico</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-200"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="network"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Conexão</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-300"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="handshake"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Negociação</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-300"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="route"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Direção</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-100"><span class="iconify w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-icon="solar:graph-up-linear"></span><span class="text-[9px] font-geist-mono uppercase tracking-wide">Performance</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-100"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="shield-check"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Confiança</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-200"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="layers-3"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Estrutura</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-200"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="briefcase-business"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Negócio</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-300"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="circle-dollar-sign"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Valor</span></div>
+              <div class="group aspect-square rounded-2xl bg-[#F4F7F8] border border-[#02041D]/[0.06] flex flex-col items-center justify-center gap-3 hover:bg-[#02041D] hover:text-white hover:-translate-y-1 transition-all scroll-reveal delay-300"><i class="w-6 h-6 text-[#3F8BB3] group-hover:text-[#60AFD4]" data-lucide="arrow-up-right"></i><span class="text-[9px] font-geist-mono uppercase tracking-wide">Avanço</span></div>
+            </div>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-[#02041D]/[0.07] p-5"><span class="font-geist-mono text-[9px] text-[#3F8BB3] uppercase tracking-[0.14em]">Tamanhos</span><p class="mt-3 text-sm text-[#1E2B34]/60">16 inline · 20 controles · 24 cards · 32 destaque.</p></div>
+              <div class="rounded-2xl border border-[#02041D]/[0.07] p-5"><span class="font-geist-mono text-[9px] text-[#3F8BB3] uppercase tracking-[0.14em]">Traço</span><p class="mt-3 text-sm text-[#1E2B34]/60">1.5 px padrão. Caps e joins arredondados.</p></div>
+              <div class="rounded-2xl border border-[#02041D]/[0.07] p-5"><span class="font-geist-mono text-[9px] text-[#3F8BB3] uppercase tracking-[0.14em]">Acessibilidade</span><p class="mt-3 text-sm text-[#1E2B34]/60">Ícone decorativo oculto; ação icon-only exige aria-label.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animações -->
+    <section class="relative py-24 lg:py-36 bg-[#F4F7F8] border-t border-[#02041D]/[0.06] overflow-hidden" id="movimento">
+      <div class="absolute inset-0 pointer-events-none hidden lg:block">
+        <div class="absolute top-0 bottom-0 left-[28%] w-px bg-[#02041D]/[0.05]"><div class="beam-v" style="animation: beam-v 7s infinite; --beam-color: #439FE2;"></div></div>
+        <div class="absolute top-0 bottom-0 left-[62%] w-px bg-[#02041D]/[0.05]"><div class="beam-v" style="animation: beam-v 8s infinite 3s; --beam-color: #60AFD4;"></div></div>
+      </div>
+      <div class="relative max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4 scroll-reveal">
+            <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#3F8BB3]">06 / Movimento</span>
+            <h2 class="font-manrope font-bold text-5xl lg:text-7xl tracking-[-0.055em] leading-[0.95] mt-5">Movimento que <span class="text-[#A7B3B9]">orienta.</span></h2>
+            <p class="mt-7 text-lg text-[#1E2B34]/60 leading-relaxed">Entradas suaves revelam hierarquia. Beams sugerem progresso. Hover confirma agência. O conteúdo sempre repousa depois da transição.</p>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <article class="group scroll-reveal delay-100 min-h-[250px] rounded-2xl bg-white border border-[#02041D]/[0.07] p-7 flex flex-col justify-between hover:-translate-y-1 hover:shadow-xl transition-all duration-500 overflow-hidden">
+              <div class="flex justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#3F8BB3]">Reveal up</span><span class="font-geist-mono text-[9px] text-[#1E2B34]/[0.35]">800–1000 ms</span></div>
+              <div><div class="w-12 h-12 rounded-xl bg-[#439FE2]/10 flex items-center justify-center text-[#3F8BB3] group-hover:-translate-y-2 transition-transform duration-700"><i class="w-5 h-5" data-lucide="move-up"></i></div><h3 class="font-manrope text-xl font-semibold mt-5">Entrada de conteúdo</h3><p class="mt-2 text-sm text-[#1E2B34]/[0.55]">20–30 px no eixo Y · easing 0.16, 1, 0.3, 1.</p></div>
+            </article>
+            <article class="group scroll-reveal delay-200 min-h-[250px] rounded-2xl bg-[#02041D] text-white p-7 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#60AFD4]">Beam</span><span class="font-geist-mono text-[9px] text-white/[0.35]">5–9 s / loop</span></div>
+              <div class="h-px bg-white/10 relative overflow-hidden"><div class="beam-h" style="animation: beam-h 4s infinite; --beam-color: #60AFD4;"></div></div>
+              <div><h3 class="font-manrope text-xl font-semibold">Linha de Direção</h3><p class="mt-2 text-sm text-white/50">Movimento ambiente lento; reservado ao grid e aos conectores.</p></div>
+            </article>
+            <article class="group scroll-reveal delay-200 min-h-[250px] rounded-2xl bg-gradient-to-br from-white to-[#439FE2]/10 border border-[#02041D]/[0.07] p-7 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#3F8BB3]">Glow</span><span class="font-geist-mono text-[9px] text-[#1E2B34]/[0.35]">300–700 ms</span></div>
+              <div class="relative w-20 h-20 rounded-full bg-[#439FE2]/[0.15] group-hover:bg-[#439FE2]/25 group-hover:shadow-[0_0_60px_rgba(67,159,226,0.5)] transition-all duration-700 flex items-center justify-center"><span class="w-3 h-3 rounded-full bg-[#439FE2]"></span></div>
+              <div><h3 class="font-manrope text-xl font-semibold">Foco e profundidade</h3><p class="mt-2 text-sm text-[#1E2B34]/[0.55]">Usar atrás de cards e controles; nunca reduzir legibilidade.</p></div>
+            </article>
+            <article class="group scroll-reveal delay-300 min-h-[250px] rounded-2xl bg-white border border-[#02041D]/[0.07] p-7 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#3F8BB3]">Hover lift</span><span class="font-geist-mono text-[9px] text-[#1E2B34]/[0.35]">200–500 ms</span></div>
+              <div class="flex gap-3"><span class="w-14 h-14 rounded-xl bg-[#02041D] shadow-lg group-hover:-translate-y-2 group-hover:rotate-3 transition-all duration-500"></span><span class="w-14 h-14 rounded-xl bg-[#439FE2] shadow-lg group-hover:-translate-y-1 group-hover:-rotate-3 transition-all duration-300"></span></div>
+              <div><h3 class="font-manrope text-xl font-semibold">Resposta tátil</h3><p class="mt-2 text-sm text-[#1E2B34]/[0.55]">Elevação máxima 4–8 px; aplicar apenas em elementos acionáveis.</p></div>
+            </article>
+            <article class="sm:col-span-2 scroll-reveal delay-300 rounded-2xl bg-white border border-[#02041D]/[0.07] p-7">
+              <div class="flex flex-col md:flex-row gap-8 md:items-center justify-between">
+                <div><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#3F8BB3]">Orquestração</span><h3 class="font-manrope text-2xl font-semibold mt-3">Ritmo recomendado</h3></div>
+                <div class="flex items-center gap-2">
+                  <span class="w-14 h-2 rounded-full bg-[#02041D]"></span><span class="font-geist-mono text-[9px] text-[#1E2B34]/40">0ms</span>
+                  <span class="w-14 h-2 rounded-full bg-[#3F8BB3]"></span><span class="font-geist-mono text-[9px] text-[#1E2B34]/40">100</span>
+                  <span class="w-14 h-2 rounded-full bg-[#439FE2]"></span><span class="font-geist-mono text-[9px] text-[#1E2B34]/40">200</span>
+                  <span class="w-14 h-2 rounded-full bg-[#60AFD4]"></span><span class="font-geist-mono text-[9px] text-[#1E2B34]/40">300</span>
+                </div>
+              </div>
+              <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#1E2B34]/60">
+                <p><strong class="text-[#02041D]">Hero:</strong> background → título → apoio → CTA, em 200 ms de intervalo.</p>
+                <p><strong class="text-[#02041D]">Scroll:</strong> revelar uma vez com threshold de 10% e repousar.</p>
+                <p><strong class="text-[#02041D]">Redução:</strong> respeitar prefers-reduced-motion na produção e eliminar loops não essenciais.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aplicação / source map -->
+    <section class="relative py-24 lg:py-36 bg-white overflow-hidden">
+      <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="rounded-[2rem] bg-[#02041D] text-white overflow-hidden shadow-[0_40px_100px_rgba(2,4,29,0.24)] scroll-reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-2">
+            <div class="p-8 lg:p-14 flex flex-col justify-between min-h-[520px] relative overflow-hidden">
+              <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-[#439FE2]/[0.15] rounded-full blur-[80px]"></div>
+              <div class="relative">
+                <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#60AFD4]">Aplicação canônica</span>
+                <h2 class="font-manrope font-bold text-4xl lg:text-6xl tracking-[-0.05em] leading-[0.98] mt-5">Da análise<br/>à execução.</h2>
+              </div>
+              <div class="relative">
+                <p class="max-w-md text-white/[0.55] leading-relaxed">A identidade está pronta para se expandir em páginas responsivas sem confundir um master estático com uma interface completa.</p>
+                <div class="mt-8 flex items-center gap-4">
+                  <span class="w-10 h-10 rounded-full border border-white/[0.15] flex items-center justify-center text-[#60AFD4]"><i class="w-4 h-4" data-lucide="check"></i></span>
+                  <span class="text-xs font-geist-mono uppercase tracking-[0.14em] text-white/[0.55]">Logo, paleta, grid e direção preservados</span>
+                </div>
+              </div>
+            </div>
+            <div class="relative min-h-[420px] lg:min-h-[520px] overflow-hidden group">
+              <img alt="Master aprovado da metodologia Inovva Group" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" src="assets/kv-method.png"/>
+              <div class="absolute inset-0 bg-gradient-to-r from-[#02041D]/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 right-6 px-4 py-3 rounded-xl bg-white/90 backdrop-blur text-[#02041D] shadow-xl">
+                <span class="block font-geist-mono text-[9px] uppercase tracking-[0.14em] text-[#3F8BB3]">Fonte de verdade</span>
+                <span class="block text-sm font-semibold mt-1">Master aprovado · KV03</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-[#02041D]/[0.07] p-7 scroll-reveal delay-100"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#3F8BB3]">Base visual</span><h3 class="font-manrope text-xl font-semibold mt-4">AI SaaS / Sondero</h3><p class="mt-3 text-sm text-[#1E2B34]/[0.55] leading-relaxed">Lettering translúcido, base branca, escala editorial, bento grid, reveal e microinterações.</p></div>
+          <div class="rounded-2xl border border-[#02041D]/[0.07] p-7 scroll-reveal delay-200"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#3F8BB3]">Complemento</span><h3 class="font-manrope text-xl font-semibold mt-4">White Medical / Vitalis</h3><p class="mt-3 text-sm text-[#1E2B34]/[0.55] leading-relaxed">Grid técnico, beams, navegação translúcida, módulos legíveis, glow reativo e accordion.</p></div>
+          <div class="rounded-2xl border border-[#02041D]/[0.07] p-7 scroll-reveal delay-300"><span class="font-geist-mono text-[9px] uppercase tracking-[0.16em] text-[#3F8BB3]">Autoridade</span><h3 class="font-manrope text-xl font-semibold mt-4">Contexto Inovva</h3><p class="mt-3 text-sm text-[#1E2B34]/[0.55] leading-relaxed">Marca, paleta, tipografia, ativos oficiais, narrativa e regras de continuidade prevalecem sobre toda referência.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="relative py-24 lg:py-32 bg-[#F4F7F8] border-t border-[#02041D]/[0.06] overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(67,159,226,0.16),transparent_34%)]"></div>
+      <div class="relative max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8 scroll-reveal">
+            <span class="font-geist-mono text-[10px] uppercase tracking-[0.2em] text-[#3F8BB3]">Sistema vivo</span>
+            <h2 class="font-manrope font-bold text-[clamp(3rem,7vw,7rem)] leading-[0.92] tracking-[-0.06em] mt-5">Clareza para decidir.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3F8BB3] to-[#60AFD4]">Estrutura para avançar.</span></h2>
+          </div>
+          <div class="lg:col-span-4 scroll-reveal delay-200">
+            <p class="text-[#1E2B34]/60 leading-relaxed">Este arquivo é a referência visual e funcional para as próximas interfaces da Inovva Group.</p>
+            <a class="group mt-7 inline-flex items-center gap-5 bg-[#02041D] text-white pl-6 pr-2 py-2 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(67,159,226,0.28)] transition-all" href="#inicio">
+              Voltar ao início
+              <span class="w-9 h-9 rounded-full bg-[#439FE2] flex items-center justify-center group-hover:-translate-y-0.5 transition-transform"><i class="w-4 h-4" data-lucide="arrow-up"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-20 bg-[#02041D] text-white px-6 lg:px-[6%] pt-16 pb-8">
+    <div class="max-w-[1600px] mx-auto">
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-10 pb-12">
+        <div><img alt="Inovva Group" class="w-44 h-auto" src="assets/inovva-logo-light.png"/><p class="mt-5 text-sm text-white/[0.45]">Design System Institucional · versão 1.0</p></div>
+        <div class="flex flex-wrap gap-5 text-xs text-white/[0.45]"><a class="hover:text-[#60AFD4] transition-colors" href="#tipografia">Tipografia</a><a class="hover:text-[#60AFD4] transition-colors" href="#cores">Cores</a><a class="hover:text-[#60AFD4] transition-colors" href="#componentes">Componentes</a><a class="hover:text-[#60AFD4] transition-colors" href="#movimento">Movimento</a></div>
+      </div>
+      <div class="pt-7 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 font-geist-mono text-[9px] uppercase tracking-[0.15em] text-white/[0.35]">
+        <span>Inovva Group · Sistema institucional</span>
+        <span>Estrutura · Clareza · Estratégia · Execução</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS original da referência-base: Lucide + reveal-up -->
+  <script src="../../temp/referencias/ai-saas-landing-27.aura.build/assets/js/interactions.js"></script>
+  <!-- JS original da referência médica: menu, scroll-reveal, accordion e glow -->
+  <script src="../../temp/referencias/white-medical/assets/js/interactions.js"></script>
+</body>
+</html>
