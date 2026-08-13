@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#02041D" />
+    <meta
+      name="description"
+      content="Inovva Group — estrutura para captar, clareza para crescer."
+    />
+    <title>Inovva Group — Estrutura para crescer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" type="image/webp" href="assets/video/frames/frame-000001.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="style.css" />
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="proof-data.js"></script>
+    <script defer src="contact-data.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body class="no-js">
+    <header class="site-header" data-theme="dark">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="#inicio" aria-label="Inovva Group — início">
+          <img class="site-header__logo site-header__logo--light" src="assets/design-system/assets/inovva-logo-light.png" width="869" height="263" alt="Inovva Group" />
+          <img class="site-header__logo site-header__logo--dark" src="assets/design-system/assets/inovva-logo-dark.png" width="869" height="263" alt="" aria-hidden="true" />
+        </a>
+
+        <nav class="site-nav site-nav--desktop" aria-label="Navegação principal">
+          <a class="site-nav__link" href="#inicio" aria-current="page">Início</a>
+          <a class="site-nav__link" href="#maicon">Maicon Matos</a>
+          <a class="site-nav__link" href="#grupo">Inovva Group</a>
+          <a class="site-nav__link" href="#ecossistema">Atuação</a>
+          <a class="site-nav__link" href="#metodo">Método</a>
+          <a class="site-nav__link" href="#contato">Contato</a>
+        </nav>
+
+        <button
+          class="site-menu-toggle"
+          type="button"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu"
+        >
+          <span class="site-menu-toggle__label font-geist-mono">Menu</span>
+          <span class="site-menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="site-menu" id="site-mobile-menu" aria-hidden="true">
+      <div class="site-menu__backdrop" data-menu-close></div>
+      <section class="site-menu__panel" role="dialog" aria-modal="true" aria-label="Menu de navegação" tabindex="-1">
+        <div class="site-menu__header">
+          <img src="assets/design-system/assets/inovva-logo-light.png" width="869" height="263" alt="Inovva Group" />
+          <button class="site-menu__close" type="button" aria-label="Fechar menu" data-menu-close>
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <nav class="site-nav site-nav--mobile" aria-label="Navegação móvel">
+          <a class="site-nav__link" href="#inicio" aria-current="page">Início <span aria-hidden="true">↗</span></a>
+          <a class="site-nav__link" href="#maicon">Maicon Matos <span aria-hidden="true">↗</span></a>
+          <a class="site-nav__link" href="#grupo">Inovva Group <span aria-hidden="true">↗</span></a>
+          <a class="site-nav__link" href="#ecossistema">Atuação <span aria-hidden="true">↗</span></a>
+          <a class="site-nav__link" href="#metodo">Método <span aria-hidden="true">↗</span></a>
+          <a class="site-nav__link" href="#contato">Contato <span aria-hidden="true">↗</span></a>
+        </nav>
+        <p class="site-menu__meta font-geist-mono">Inovva Group · Institucional</p>
+      </section>
+    </div>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__ambient" aria-hidden="true">
+          <div class="hero__grid"></div>
+          <div class="hero__orb hero__orb--large"></div>
+          <div class="hero__orb hero__orb--small"></div>
+          <span class="hero__wordmark">INOVVA</span>
+        </div>
+
+        <div class="hero__layout">
+          <div class="hero__content">
+            <div class="hero__eyebrow" data-reveal>
+              <span class="hero__pulse"></span>
+              <span class="font-geist-mono">Inovva Group · Arquitetura de negócios</span>
+            </div>
+
+            <h1 class="hero__title font-manrope" id="hero-title">
+              <span class="hero__title-line" data-reveal>Estrutura para captar.</span>
+              <span class="hero__title-line hero__title-line--accent" data-reveal>Clareza para crescer.</span>
+            </h1>
+
+            <p class="hero__description" data-reveal>
+              Consultoria executiva para empresas que buscam capital,
+              reposicionamento e valorização.
+            </p>
+
+            <div class="hero__actions" data-reveal>
+              <a class="button button--primary" href="#contato">
+                <span>Iniciar uma conversa</span>
+                <span class="button__icon" aria-hidden="true">↗</span>
+              </a>
+              <a class="button button--secondary" href="#grupo">
+                Conhecer a Inovva
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <dl class="hero__signals" data-reveal>
+              <div>
+                <dt class="font-geist-mono">Foco</dt>
+                <dd>Capital &amp; crescimento</dd>
+              </div>
+              <div>
+                <dt class="font-geist-mono">Método</dt>
+                <dd>Estratégia &amp; execução</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero__visual" aria-label="Sequência institucional da Inovva Group">
+            <div class="hero__sequence-shell">
+              <canvas
+                class="hero__sequence-canvas"
+                id="scroll-sequence-canvas"
+                role="img"
+                aria-label="Composição institucional em movimento"
+              ></canvas>
+            </div>
+
+            <ol class="hero__narrative" aria-label="Progressão institucional da Inovva Group" data-active="0">
+              <li class="hero__narrative-card" data-narrative-index="0" aria-current="step">
+                <span class="font-geist-mono">01 — Direção</span>
+                <strong>Decisões legíveis.</strong>
+                <span class="hero__narrative-line" aria-hidden="true"></span>
+              </li>
+              <li class="hero__narrative-card" data-narrative-index="1">
+                <span class="font-geist-mono">02 — Estrutura</span>
+                <strong>Estrutura para captar.</strong>
+                <span class="hero__narrative-line" aria-hidden="true"></span>
+              </li>
+              <li class="hero__narrative-card" data-narrative-index="2">
+                <span class="font-geist-mono">03 — Clareza</span>
+                <strong>Clareza para crescer.</strong>
+                <span class="hero__narrative-line" aria-hidden="true"></span>
+              </li>
+              <li class="hero__narrative-card" data-narrative-index="3">
+                <span class="font-geist-mono">04 — Captação</span>
+                <strong>Estratégia de captação.</strong>
+                <span class="hero__narrative-line" aria-hidden="true"></span>
+              </li>
+              <li class="hero__narrative-card" data-narrative-index="4">
+                <span class="font-geist-mono">05 — Valorização</span>
+                <strong>Capital, estratégia e valorização.</strong>
+                <span class="hero__narrative-line" aria-hidden="true"></span>
+              </li>
+              <li class="hero__narrative-card" data-narrative-index="5">
+                <span class="font-geist-mono">06 — Execução</span>
+                <strong>Estratégia que acompanha a execução.</strong>
+                <span class="hero__narrative-line" aria-hidden="true"></span>
+              </li>
+            </ol>
+            <div class="hero__caption hero__caption--bottom" data-parallax>
+              <span class="hero__caption-dot" aria-hidden="true"></span>
+              <span class="font-geist-mono">Scroll para avançar</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="hero__scroll-hint font-geist-mono" aria-hidden="true">
+          <span></span> Scroll para explorar
+        </p>
+      </section>
+
+      <section class="maicon" id="maicon" data-nav-theme="dark" aria-labelledby="maicon-title">
+        <div class="maicon__ambient" aria-hidden="true">
+          <div class="maicon__grid"></div>
+          <div class="maicon__halo"></div>
+          <span class="maicon__ghost-word">DIREÇÃO</span>
+        </div>
+
+        <div class="maicon__layout">
+          <div class="maicon__copy" data-maicon-reveal>
+            <p class="maicon__eyebrow font-geist-mono"><span aria-hidden="true"></span> Presença institucional</p>
+            <h2 class="maicon__title font-manrope" id="maicon-title">Quem conduz<br />a arquitetura.</h2>
+            <p class="maicon__statement">
+              Estrutura que torna decisões legíveis. Estratégia conectada à execução.
+              Clareza para crescer, preparo para captar e visão para valorizar.
+            </p>
+
+            <div class="maicon__signature">
+              <span class="maicon__signature-line" aria-hidden="true"></span>
+              <div>
+                <p>Maicon Matos</p>
+                <span>Arquiteto de Negócios — Inovva Group</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="maicon__portrait" data-maicon-reveal>
+            <div class="maicon__portrait-frame" aria-hidden="true"></div>
+            <picture>
+              <img
+                src="assets/design-system/assets/maicon-seated.png"
+                width="890"
+                height="1172"
+                loading="lazy"
+                decoding="async"
+                alt="Maicon Matos, Arquiteto de Negócios da Inovva Group, em retrato sentado."
+              />
+            </picture>
+            <figcaption class="maicon__coordinate font-geist-mono">Ponto de direção <span>01 / 01</span></figcaption>
+          </figure>
+
+          <ul class="maicon__principles font-geist-mono" aria-label="Princípios da arquitetura de negócios">
+            <li>Estrutura</li>
+            <li>Clareza</li>
+            <li>Estratégia</li>
+            <li>Execução</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="grupo" id="grupo" data-nav-theme="light" aria-labelledby="grupo-title">
+        <div class="grupo__ambient" aria-hidden="true">
+          <div class="grupo__grid"></div>
+          <span class="grupo__ghost-word">GROUP</span>
+          <span class="grupo__orb grupo__orb--one"></span>
+          <span class="grupo__orb grupo__orb--two"></span>
+        </div>
+
+        <div class="grupo__layout">
+          <div class="grupo__intro" data-grupo-reveal>
+            <p class="grupo__eyebrow font-geist-mono"><span aria-hidden="true"></span> 02 / Estrutura institucional</p>
+            <h2 class="grupo__title font-manrope" id="grupo-title">
+              Capital. Estratégia.<br />
+              <span>Transformação.</span>
+            </h2>
+          </div>
+
+          <div class="grupo__identity" data-grupo-reveal>
+            <div class="grupo__identity-line" aria-hidden="true"><span></span></div>
+            <div class="grupo__mark">
+              <img src="assets/design-system/assets/inovva-logo-dark.png" width="869" height="263" loading="lazy" decoding="async" alt="Inovva Group" />
+              <span class="font-geist-mono">Marca institucional</span>
+            </div>
+          </div>
+
+          <div class="grupo__statement" data-grupo-reveal>
+            <p class="grupo__promise font-manrope">Estrutura para captar.<br />Clareza para crescer.</p>
+            <p class="grupo__description">Consultoria executiva para empresas que buscam capital, reposicionamento e valorização.</p>
+          </div>
+
+          <div class="grupo__direction" data-grupo-reveal>
+            <p class="grupo__direction-label font-geist-mono">Linha de Direção</p>
+            <ol class="grupo__axes" aria-label="Campos de orientação da Inovva">
+              <li>Capital</li>
+              <li>Estratégia</li>
+              <li>Estruturação</li>
+              <li>Reposicionamento</li>
+              <li>Valorização</li>
+              <li>Execução</li>
+              <li>Crescimento estruturado</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="ecossistema" id="ecossistema" data-nav-theme="dark" aria-labelledby="ecossistema-title">
+        <div class="ecossistema__ambient" aria-hidden="true">
+          <div class="ecossistema__grid"></div>
+          <span class="ecossistema__ghost-word">ATUAÇÃO</span>
+          <span class="ecossistema__orb"></span>
+        </div>
+
+        <div class="ecossistema__layout">
+          <div class="ecossistema__intro" data-ecosystem-reveal>
+            <p class="ecossistema__eyebrow font-geist-mono"><span aria-hidden="true"></span> 03 / Arquitetura de marca</p>
+            <h2 class="ecossistema__title font-manrope" id="ecossistema-title">
+              Uma marca institucional.<br />
+              <span>Uma aplicação comercial.</span>
+            </h2>
+            <p class="ecossistema__summary">A relação publicada aqui se limita à estrutura documentada.</p>
+          </div>
+
+          <div class="ecossistema__map" aria-describedby="ecossistema-relation" data-ecosystem-reveal>
+            <article class="ecossistema__institution">
+              <img src="assets/design-system/assets/inovva-logo-light.png" width="869" height="263" loading="lazy" decoding="async" alt="Inovva Group" />
+              <p class="font-geist-mono">Marca institucional</p>
+            </article>
+
+            <div class="ecossistema__axis" aria-hidden="true"><span></span></div>
+
+            <ol class="ecossistema__entities" aria-label="Unidades e aplicações comerciais documentadas" data-ecosystem-entities>
+              <li class="ecossistema__entity">
+                <span class="ecossistema__entity-kind font-geist-mono">Unidade/aplicação comercial</span>
+                <strong class="font-manrope">Inovva Consulting</strong>
+                <p>Consultoria executiva para empresas que buscam capital, reposicionamento e valorização.</p>
+              </li>
+            </ol>
+          </div>
+
+          <p class="ecossistema__relation" id="ecossistema-relation" data-ecosystem-relation data-ecosystem-reveal>
+            Relação documentada: Inovva Group é a marca institucional. Inovva Consulting é a unidade/aplicação comercial.
+          </p>
+        </div>
+      </section>
+
+      <section class="metodo" id="metodo" data-nav-theme="dark" aria-labelledby="metodo-title" aria-describedby="metodo-summary metodo-note">
+        <div class="metodo__ambient" aria-hidden="true">
+          <div class="metodo__grid"></div>
+          <span class="metodo__ghost-word">MÉTODO</span>
+          <span class="metodo__orb metodo__orb--one"></span>
+          <span class="metodo__orb metodo__orb--two"></span>
+          <span class="metodo__progress-sensor metodo__progress-sensor--one" aria-hidden="true"></span>
+          <span class="metodo__progress-sensor metodo__progress-sensor--two" aria-hidden="true"></span>
+          <span class="metodo__progress-sensor metodo__progress-sensor--three" aria-hidden="true"></span>
+          <span class="metodo__progress-sensor metodo__progress-sensor--four" aria-hidden="true"></span>
+          <span class="metodo__progress-sensor metodo__progress-sensor--five" aria-hidden="true"></span>
+        </div>
+
+        <div class="metodo__layout">
+          <div class="metodo__intro">
+            <p class="metodo__eyebrow font-geist-mono"><span aria-hidden="true"></span> 04 / Método</p>
+            <h2 class="metodo__title font-manrope" id="metodo-title">Da análise à <span>execução.</span></h2>
+            <p class="metodo__summary" id="metodo-summary">Uma sequência para tornar decisões, estrutura e capital mais legíveis.</p>
+          </div>
+
+          <ol class="metodo__journey" aria-label="Etapas da descrição metodológica da Inovva Group" data-method-steps>
+            <li class="metodo__step" data-method-step="0" aria-current="step">
+              <span class="metodo__number font-geist-mono">01</span>
+              <strong class="font-manrope">Diagnóstico estratégico</strong>
+            </li>
+            <li class="metodo__step" data-method-step="1">
+              <span class="metodo__number font-geist-mono">02</span>
+              <strong class="font-manrope">Estruturação do negócio</strong>
+            </li>
+            <li class="metodo__step" data-method-step="2">
+              <span class="metodo__number font-geist-mono">03</span>
+              <strong class="font-manrope">Modelagem financeira e valuation</strong>
+            </li>
+            <li class="metodo__step" data-method-step="3">
+              <span class="metodo__number font-geist-mono">04</span>
+              <strong class="font-manrope">Estratégia de captação</strong>
+            </li>
+            <li class="metodo__step" data-method-step="4">
+              <span class="metodo__number font-geist-mono">05</span>
+              <strong class="font-manrope">Conexão e negociação</strong>
+            </li>
+            <li class="metodo__step" data-method-step="5">
+              <span class="metodo__number font-geist-mono">06</span>
+              <strong class="font-manrope">Acompanhamento executivo</strong>
+            </li>
+          </ol>
+
+          <p class="metodo__note font-geist-mono" id="metodo-note"><span aria-hidden="true"></span> Descrição metodológica; escopo sujeito à validação comercial.</p>
+        </div>
+      </section>
+
+      <section class="contato" id="contato" data-nav-theme="dark" aria-labelledby="contato-title" aria-describedby="contato-summary contato-status">
+        <div class="contato__ambient" aria-hidden="true">
+          <div class="contato__grid"></div>
+          <span class="contato__orb contato__orb--one"></span>
+          <span class="contato__orb contato__orb--two"></span>
+          <span class="contato__ghost-word">CONVERSA</span>
+        </div>
+
+        <div class="contato__layout">
+          <div class="contato__copy" data-contato-reveal>
+            <p class="contato__eyebrow font-geist-mono"><span aria-hidden="true"></span> 06 / Relacionamento</p>
+            <h2 class="contato__title font-manrope" id="contato-title">Converse sobre o próximo <span>movimento.</span></h2>
+            <p class="contato__summary" id="contato-summary">Estrutura para captar. Clareza para crescer.</p>
+          </div>
+
+          <div class="contato__action" data-contato-reveal>
+            <span class="contato__direction" aria-hidden="true"><i></i><i></i><i></i></span>
+            <a class="button button--primary contato__cta" href="https://www.instagram.com/inovva.consulting/" target="_blank" rel="noopener noreferrer" aria-describedby="contato-status" data-contact-action>
+              <span>Iniciar uma conversa</span>
+              <span class="button__icon" aria-hidden="true">↗</span>
+            </a>
+            <p class="contato__status font-geist-mono" id="contato-status" data-contact-status>Abre o Instagram @inovva.consulting em uma nova guia.</p>
+            <ul class="contato__channels" aria-label="Canais institucionais no Instagram" data-contact-channels>
+              <li><a href="https://www.instagram.com/inovva.consulting/" target="_blank" rel="noopener noreferrer">@inovva.consulting <span aria-hidden="true">↗</span><span class="sr-only"> — abre no Instagram em uma nova guia</span></a></li>
+              <li><a href="https://www.instagram.com/inovvacapital_group/" target="_blank" rel="noopener noreferrer">@inovvacapital_group <span aria-hidden="true">↗</span><span class="sr-only"> — abre no Instagram em uma nova guia</span></a></li>
+              <li><a href="https://www.instagram.com/doutordasfinancas/" target="_blank" rel="noopener noreferrer">@doutordasfinancas <span aria-hidden="true">↗</span><span class="sr-only"> — abre no Instagram em uma nova guia</span></a></li>
+            </ul>
+          </div>
+
+          <div class="contato__signature" data-contato-reveal>
+            <img src="assets/design-system/assets/inovva-logo-light.png" width="869" height="263" loading="lazy" decoding="async" alt="Inovva Group" />
+            <p>Uma conversa começa com clareza.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" aria-label="Rodapé institucional">
+      <div class="site-footer__inner">
+        <div class="site-footer__direction" aria-hidden="true"><span></span></div>
+
+        <div class="site-footer__content">
+          <div class="site-footer__brand">
+            <a href="#inicio" aria-label="Inovva Group — voltar ao início">
+              <img src="assets/design-system/assets/inovva-logo-light.png" width="869" height="263" loading="lazy" decoding="async" alt="Inovva Group" />
+            </a>
+            <p>Estrutura para captar.<br />Clareza para crescer.</p>
+          </div>
+
+          <nav class="site-footer__nav" aria-label="Navegação institucional">
+            <p class="site-footer__label font-geist-mono">Navegação</p>
+            <a href="#grupo">A Inovva</a>
+            <a href="#metodo">Método</a>
+            <a href="#contato">Contato</a>
+            <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+          </nav>
+
+          <address class="site-footer__contact">
+            <p class="site-footer__label font-geist-mono">Relacionamento</p>
+            <p>Av. Sagitário, 138<br />Alphaville Conde II · CEP 06473-073<br />Barueri/SP</p>
+            <a href="tel:+5511968300285">Telefone e WhatsApp<br /><span>+55 11 96830-0285</span></a>
+            <a href="mailto:contato@inovvacapitalgroup.com.br">contato@inovvacapitalgroup.com.br</a>
+          </address>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p class="font-geist-mono">© 2026 Inovva Group</p>
+          <p class="font-geist-mono">Marca institucional</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
