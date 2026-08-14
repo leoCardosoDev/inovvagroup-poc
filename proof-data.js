@@ -26,7 +26,7 @@ window.INOVVA_PROOF_DATA = {
       facts: [
         {
           label: "Experiência",
-          value: "16 anos",
+          value: "+16 anos",
           description: "Experiência declarada como validada.",
         },
         {
