@@ -22,7 +22,15 @@
     <script defer src="contact-data.js"></script>
     <script defer src="script.js"></script>
   </head>
-  <body class="no-js">
+  <body class="no-js is-loading">
+    <div class="site-preloader" role="status" aria-live="polite" aria-label="Preparando o site">
+      <div class="site-preloader__content">
+        <p class="site-preloader__eyebrow font-geist-mono">Inovva Group · Captação estratégica</p>
+        <p class="site-preloader__copy font-manrope">Preparando o terreno para a sua próxima captação.</p>
+        <span class="site-preloader__line" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+    <noscript><style>.site-preloader { display: none; }</style></noscript>
     <header class="site-header" data-theme="dark">
       <div class="site-header__inner">
         <a class="site-header__brand" href="#inicio" aria-label="Inovva Group — início">
@@ -205,9 +213,9 @@
             <div class="maicon__portrait-frame" aria-hidden="true"></div>
             <picture>
               <img
-                src="assets/design-system/assets/maicon-seated.png"
-                width="890"
-                height="1172"
+                src="assets/design-system/assets/maicon-seated-cutout.png"
+                width="1024"
+                height="1536"
                 loading="lazy"
                 decoding="async"
                 alt="Maicon Matos, Arquiteto de Negócios da Inovva Group, em retrato sentado."
@@ -235,36 +243,67 @@
 
         <div class="grupo__layout">
           <div class="grupo__intro" data-grupo-reveal>
-            <p class="grupo__eyebrow font-geist-mono"><span aria-hidden="true"></span> 02 / Estrutura institucional</p>
+            <p class="grupo__eyebrow font-geist-mono"><span aria-hidden="true"></span> 02 / Ecossistema Inovva</p>
             <h2 class="grupo__title font-manrope" id="grupo-title">
-              Capital. Estratégia.<br />
-              <span>Transformação.</span>
+              Uma estrutura.<br />
+              <span>Vários braços.</span>
             </h2>
           </div>
 
-          <div class="grupo__identity" data-grupo-reveal>
-            <div class="grupo__identity-line" aria-hidden="true"><span></span></div>
+          <div class="grupo__foundation" data-grupo-reveal>
             <div class="grupo__mark">
               <img src="assets/design-system/assets/inovva-logo-dark.png" width="869" height="263" loading="lazy" decoding="async" alt="Inovva Group" />
-              <span class="font-geist-mono">Marca institucional</span>
+              <span class="font-geist-mono">Capital. Estratégia. Transformação.</span>
             </div>
+            <p class="grupo__description">O Inovva Group é um ecossistema que conecta direção, posicionamento, infraestrutura e acesso para transformar potencial em valor.</p>
+            <p class="grupo__promise font-manrope">Potencial precisa de estrutura para virar valor.</p>
           </div>
 
-          <div class="grupo__statement" data-grupo-reveal>
-            <p class="grupo__promise font-manrope">Estrutura para captar.<br />Clareza para crescer.</p>
-            <p class="grupo__description">Consultoria executiva para empresas que buscam capital, reposicionamento e valorização.</p>
+          <div class="grupo__arms" data-grupo-reveal>
+            <article class="grupo__arm grupo__arm--consulting">
+              <span class="grupo__arm-index font-geist-mono">01 / Núcleo estratégico</span>
+              <h3 class="font-manrope">Inovva Consulting</h3>
+              <p>Organiza decisões críticas e prepara empresas para captação, valorização e crescimento.</p>
+              <span class="grupo__arm-signature font-geist-mono">Estratégia + estrutura</span>
+            </article>
+
+            <article class="grupo__arm grupo__arm--marketing">
+              <span class="grupo__arm-index font-geist-mono">02 / Valor percebido</span>
+              <h3 class="font-manrope">Inovva Marketing</h3>
+              <p>Transforma negócios em marcas mais claras, relevantes e desejadas.</p>
+              <span class="grupo__arm-signature font-geist-mono">Posicionamento + demanda</span>
+            </article>
+
+            <article class="grupo__arm grupo__arm--technology">
+              <span class="grupo__arm-index font-geist-mono">03 / Infraestrutura</span>
+              <h3 class="font-manrope">Inovva Technology</h3>
+              <p>Converte estratégia em experiências, sistemas e operações mais escaláveis.</p>
+              <span class="grupo__arm-signature font-geist-mono">Digital + eficiência</span>
+            </article>
+
+            <article class="grupo__arm grupo__arm--car">
+              <span class="grupo__arm-index font-geist-mono">04 / Ativos e acesso</span>
+              <h3 class="font-manrope">Inovva Car</h3>
+              <p>Cria caminhos para acessar mobilidade — agora, no tempo certo ou com total assistência.</p>
+              <span class="grupo__arm-signature font-geist-mono">Mobilidade + conquista</span>
+            </article>
+
+            <article class="grupo__arm grupo__arm--medcare">
+              <span class="grupo__arm-index font-geist-mono">05 / Saúde e ativos hospitalares</span>
+              <h3 class="font-manrope">Inovva MedCare</h3>
+              <p>Une consultoria técnica, gestão estratégica e estruturação financeira para recuperar valor, credibilidade e capacidade de investimento em saúde.</p>
+              <span class="grupo__arm-signature font-geist-mono">Saúde + estruturação</span>
+            </article>
           </div>
 
-          <div class="grupo__direction" data-grupo-reveal>
-            <p class="grupo__direction-label font-geist-mono">Linha de Direção</p>
-            <ol class="grupo__axes" aria-label="Campos de orientação da Inovva">
-              <li>Capital</li>
-              <li>Estratégia</li>
-              <li>Estruturação</li>
-              <li>Reposicionamento</li>
-              <li>Valorização</li>
-              <li>Execução</li>
-              <li>Crescimento estruturado</li>
+          <div class="grupo__connection" data-grupo-reveal>
+            <p class="grupo__connection-label font-geist-mono">Uma mesma lógica de transformação</p>
+            <ol aria-label="Como os braços da Inovva Group se conectam">
+              <li><strong>Direção</strong><span>Consulting</span></li>
+              <li><strong>Percepção</strong><span>Marketing</span></li>
+              <li><strong>Infraestrutura</strong><span>Technology</span></li>
+              <li><strong>Acesso</strong><span>Inovva Car</span></li>
+              <li><strong>Saúde</strong><span>MedCare</span></li>
             </ol>
           </div>
         </div>
@@ -279,12 +318,12 @@
 
         <div class="ecossistema__layout">
           <div class="ecossistema__intro" data-ecosystem-reveal>
-            <p class="ecossistema__eyebrow font-geist-mono"><span aria-hidden="true"></span> 03 / Arquitetura de marca</p>
+            <p class="ecossistema__eyebrow font-geist-mono"><span aria-hidden="true"></span> 03 / Como geramos valor</p>
             <h2 class="ecossistema__title font-manrope" id="ecossistema-title">
-              Uma marca institucional.<br />
-              <span>Uma aplicação comercial.</span>
+              O potencial já existe.<br />
+              <span>Falta fazê-lo avançar.</span>
             </h2>
-            <p class="ecossistema__summary">A relação publicada aqui se limita à estrutura documentada.</p>
+            <p class="ecossistema__summary">Quando estratégia, marca, operação e acesso a capital caminham em direções diferentes, o crescimento perde força. A Inovva conecta essas frentes para transformar ambição em avanço real.</p>
           </div>
 
           <div class="ecossistema__map" aria-describedby="ecossistema-relation" data-ecosystem-reveal>
@@ -295,17 +334,37 @@
 
             <div class="ecossistema__axis" aria-hidden="true"><span></span></div>
 
-            <ol class="ecossistema__entities" aria-label="Unidades e aplicações comerciais documentadas" data-ecosystem-entities>
+            <ol class="ecossistema__entities" aria-label="Frentes de transformação do ecossistema Inovva" data-ecosystem-entities>
               <li class="ecossistema__entity">
-                <span class="ecossistema__entity-kind font-geist-mono">Unidade/aplicação comercial</span>
+                <span class="ecossistema__entity-kind font-geist-mono">Estratégia e capital</span>
                 <strong class="font-manrope">Inovva Consulting</strong>
-                <p>Consultoria executiva para empresas que buscam capital, reposicionamento e valorização.</p>
+                <p>Transforma empresas de alto potencial em negócios prontos para captar, expandir, se reposicionar ou realizar movimentos de M&amp;A.</p>
+              </li>
+              <li class="ecossistema__entity">
+                <span class="ecossistema__entity-kind font-geist-mono">Marca e demanda</span>
+                <strong class="font-manrope">Inovva Marketing</strong>
+                <p>Transforma valor técnico em percepção de valor, para que marcas sejam compreendidas, desejadas e escolhidas.</p>
+              </li>
+              <li class="ecossistema__entity">
+                <span class="ecossistema__entity-kind font-geist-mono">Operação e escala</span>
+                <strong class="font-manrope">Inovva Technology</strong>
+                <p>Leva a estratégia para a prática com experiências digitais, sistemas, automações e dados que sustentam a escala.</p>
+              </li>
+              <li class="ecossistema__entity">
+                <span class="ecossistema__entity-kind font-geist-mono">Mobilidade e acesso</span>
+                <strong class="font-manrope">Inovva Car</strong>
+                <p>Cria caminhos para acessar mobilidade no momento certo, com uma jornada mais simples, segura e assistida.</p>
+              </li>
+              <li class="ecossistema__entity">
+                <span class="ecossistema__entity-kind font-geist-mono">Saúde e ativos hospitalares</span>
+                <strong class="font-manrope">Inovva MedCare</strong>
+                <p>Une consultoria técnica, gestão estratégica e estruturação financeira para recuperar valor, credibilidade e capacidade de investimento em saúde.</p>
               </li>
             </ol>
           </div>
 
           <p class="ecossistema__relation" id="ecossistema-relation" data-ecosystem-relation data-ecosystem-reveal>
-            Relação documentada: Inovva Group é a marca institucional. Inovva Consulting é a unidade/aplicação comercial.
+            Não são serviços isolados. São frentes que removem os bloqueios do crescimento — da decisão estratégica à operação, da percepção de marca ao acesso a capital e novos caminhos.
           </p>
         </div>
       </section>
@@ -327,7 +386,7 @@
           <div class="metodo__intro">
             <p class="metodo__eyebrow font-geist-mono"><span aria-hidden="true"></span> 04 / Método</p>
             <h2 class="metodo__title font-manrope" id="metodo-title">Da análise à <span>execução.</span></h2>
-            <p class="metodo__summary" id="metodo-summary">Uma sequência para tornar decisões, estrutura e capital mais legíveis.</p>
+            <p class="metodo__summary" id="metodo-summary">Uma jornada para transformar potencial em valor — da leitura do negócio à conexão com capital e à execução.</p>
           </div>
 
           <ol class="metodo__journey" aria-label="Etapas da descrição metodológica da Inovva Group" data-method-steps>
@@ -357,7 +416,7 @@
             </li>
           </ol>
 
-          <p class="metodo__note font-geist-mono" id="metodo-note"><span aria-hidden="true"></span> Descrição metodológica; escopo sujeito à validação comercial.</p>
+          <p class="metodo__note font-geist-mono" id="metodo-note"><span aria-hidden="true"></span> Metodologia adaptável; escopo e entregas definidos após o diagnóstico.</p>
         </div>
       </section>
 

@@ -1,6 +1,71 @@
 (() => {
   "use strict";
 
+  const preloader = document.querySelector(".site-preloader");
+  if (!preloader) return;
+
+  const waitForImage = (source) => new Promise((resolve) => {
+    if (!source) {
+      resolve();
+      return;
+    }
+
+    const image = new Image();
+    const finish = () => {
+      image.onload = null;
+      image.onerror = null;
+      resolve();
+    };
+
+    image.decoding = "async";
+    image.onload = () => {
+      if (typeof image.decode !== "function") {
+        finish();
+        return;
+      }
+
+      image.decode().catch(() => undefined).finally(finish);
+    };
+    image.onerror = finish;
+    image.src = source;
+
+    if (image.complete) {
+      if (image.naturalWidth) image.onload();
+      else image.onerror();
+    }
+  });
+
+  const finishLoading = () => {
+    preloader.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("is-loading");
+    window.setTimeout(() => preloader.remove(), 650);
+  };
+
+  const pageImagesReady = new Promise((resolve) => {
+    window.requestAnimationFrame(() => {
+      const sources = new Set([
+        "assets/video/frames/frame-000001.webp",
+        ...Array.from(document.images, (image) => image.currentSrc || image.src),
+      ]);
+
+      Promise.all(Array.from(sources, waitForImage)).then(resolve);
+    });
+  });
+
+  const criticalAssets = [pageImagesReady, document.fonts?.ready || Promise.resolve()];
+
+  Promise.race([
+    Promise.all(criticalAssets),
+    new Promise((resolve) => window.setTimeout(resolve, 10000)),
+  ]).then(() => {
+    finishLoading();
+    window.requestAnimationFrame(() => window.dispatchEvent(new Event("inovva:assets-ready")));
+  });
+})();
+
+(() => {
+  "use strict";
+
   const FRAME_COUNT = 604;
   const FRAME_PATH = (index) => `assets/video/frames/frame-${String(index + 1).padStart(6, "0")}.webp`;
   const hero = document.querySelector(".hero");
@@ -8,7 +73,7 @@
   const narrative = document.querySelector(".hero__narrative");
   const narrativeCards = narrative?.querySelectorAll(".hero__narrative-card");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mobileStaticFallback = window.matchMedia("(max-width: 600px)").matches;
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
 
   if (!hero || !canvas || !narrative || !narrativeCards || !window.gsap || !window.ScrollTrigger) return;
 
@@ -18,7 +83,8 @@
   const queuedFrames = new Set();
   const frameQueue = [];
   const MAX_CONCURRENT_LOADS = 6;
-  const NEARBY_FRAME_COUNT = 18;
+  const FRAME_STEP = isMobile ? 4 : 1;
+  const NEARBY_FRAME_COUNT = isMobile ? 5 : 18;
   const NARRATIVE_CARD_COUNT = narrativeCards.length;
   let activeLoads = 0;
   let currentFrame = 0;
@@ -29,6 +95,7 @@
   let resizeObserver;
 
   gsap.registerPlugin(ScrollTrigger);
+  if (isMobile) ScrollTrigger.config({ ignoreMobileResize: true });
 
   const revealElements = hero.querySelectorAll("[data-reveal]");
   gsap.set(revealElements, { autoAlpha: 0, y: 22 });
@@ -42,6 +109,10 @@
     .from([".hero__narrative", ".hero__caption"], { autoAlpha: 0, y: 16, duration: 0.65, stagger: 0.12 }, "-=0.5");
 
   const clampFrame = (index) => Math.min(FRAME_COUNT - 1, Math.max(0, Math.round(index)));
+  const getPlaybackFrame = (index) => {
+    const frameIndex = clampFrame(index);
+    return isMobile ? clampFrame(Math.round(frameIndex / FRAME_STEP) * FRAME_STEP) : frameIndex;
+  };
 
   const drawCover = (image) => {
     const { width, height } = canvas.getBoundingClientRect();
@@ -58,7 +129,7 @@
   };
 
   const renderFrame = (index, force = false) => {
-    const frameIndex = clampFrame(index);
+    const frameIndex = getPlaybackFrame(index);
     const image = frames[frameIndex];
 
     currentFrame = frameIndex;
@@ -111,7 +182,7 @@
   };
 
   const queueFrame = (index, priority = false) => {
-    const frameIndex = clampFrame(index);
+    const frameIndex = getPlaybackFrame(index);
     if (frames[frameIndex] || queuedFrames.has(frameIndex)) return;
 
     queuedFrames.add(frameIndex);
@@ -121,8 +192,8 @@
 
   const preloadNearbyFrames = (index) => {
     for (let offset = NEARBY_FRAME_COUNT; offset >= 1; offset -= 1) {
-      queueFrame(index - offset, true);
-      queueFrame(index + offset, true);
+      queueFrame(index - (offset * FRAME_STEP), true);
+      queueFrame(index + (offset * FRAME_STEP), true);
     }
     queueFrame(index, true);
   };
@@ -144,13 +215,13 @@
 
   resizeCanvas();
   queueFrame(0, true);
-  if (!mobileStaticFallback) preloadNearbyFrames(0);
+  preloadNearbyFrames(0);
   updateNarrative(0);
 
   if (!reducedMotion) {
     const sequence = { frame: 0, progress: 0 };
     scrollPlayback = gsap.to(sequence, {
-      frame: mobileStaticFallback ? 0 : FRAME_COUNT - 1,
+      frame: FRAME_COUNT - 1,
       progress: 1,
       ease: "none",
       scrollTrigger: {
@@ -164,11 +235,9 @@
       },
       onUpdate: () => {
         updateNarrative(sequence.progress);
-        if (!mobileStaticFallback) {
-          const frameIndex = clampFrame(sequence.frame);
-          renderFrame(frameIndex);
-          preloadNearbyFrames(frameIndex);
-        }
+        const frameIndex = getPlaybackFrame(sequence.frame);
+        renderFrame(frameIndex);
+        preloadNearbyFrames(frameIndex);
       },
     });
 
@@ -191,8 +260,21 @@
     window.addEventListener("resize", resizeCanvas, { passive: true });
   }
 
+  const refreshScrollTrigger = () => ScrollTrigger.refresh();
+  const handleOrientationChange = () => {
+    window.setTimeout(() => {
+      resizeCanvas();
+      refreshScrollTrigger();
+    }, 180);
+  };
+
+  window.addEventListener("inovva:assets-ready", refreshScrollTrigger, { once: true });
+  if (isMobile) window.addEventListener("orientationchange", handleOrientationChange, { passive: true });
+
   window.addEventListener("pagehide", () => {
     resizeObserver?.disconnect();
+    window.removeEventListener("inovva:assets-ready", refreshScrollTrigger);
+    window.removeEventListener("orientationchange", handleOrientationChange);
     scrollPlayback?.scrollTrigger?.kill();
     scrollPlayback?.kill();
     parallaxPlayback?.scrollTrigger?.kill();
@@ -250,7 +332,7 @@
   observer.observe(section);
 })();
 
-// Section Ecossistema: renderiza apenas relações institucionais explicitamente validadas.
+// Section Ecossistema: mantém os braços do grupo como extensões de uma mesma estratégia.
 (() => {
   "use strict";
 
@@ -264,13 +346,41 @@
       name: "Inovva Group",
       classification: "Marca institucional",
     },
-    relationshipText: "Relação documentada: Inovva Group é a marca institucional. Inovva Consulting é a unidade/aplicação comercial.",
+    relationshipText: "Não são serviços isolados. São frentes que removem os bloqueios do crescimento — da decisão estratégica à operação, da percepção de marca ao acesso a capital e novos caminhos.",
     entities: [
       {
         id: "inovva-consulting",
         name: "Inovva Consulting",
-        classification: "Unidade/aplicação comercial",
-        description: "Consultoria executiva para empresas que buscam capital, reposicionamento e valorização.",
+        classification: "Estratégia e capital",
+        description: "Transforma empresas de alto potencial em negócios prontos para captar, expandir, se reposicionar ou realizar movimentos de M&A.",
+        status: "validated",
+      },
+      {
+        id: "inovva-marketing",
+        name: "Inovva Marketing",
+        classification: "Marca e demanda",
+        description: "Transforma valor técnico em percepção de valor, para que marcas sejam compreendidas, desejadas e escolhidas.",
+        status: "validated",
+      },
+      {
+        id: "inovva-technology",
+        name: "Inovva Technology",
+        classification: "Operação e escala",
+        description: "Leva a estratégia para a prática com experiências digitais, sistemas, automações e dados que sustentam a escala.",
+        status: "validated",
+      },
+      {
+        id: "inovva-car",
+        name: "Inovva Car",
+        classification: "Mobilidade e acesso",
+        description: "Cria caminhos para acessar mobilidade no momento certo, com uma jornada mais simples, segura e assistida.",
+        status: "validated",
+      },
+      {
+        id: "inovva-medcare",
+        name: "Inovva MedCare",
+        classification: "Saúde e ativos hospitalares",
+        description: "Une consultoria técnica, gestão estratégica e estruturação financeira para recuperar valor, credibilidade e capacidade de investimento em saúde.",
         status: "validated",
       },
     ],
@@ -343,39 +453,66 @@
   observer.observe(section);
 })();
 
-// Section Método: destaca uma etapa por vez com base no scroll, sem alterar a ordem semântica.
+// Section Método: inicia a progressão somente quando a seção está completamente enquadrada.
 (() => {
   "use strict";
 
   const section = document.querySelector("#metodo");
   const steps = section?.querySelectorAll("[data-method-step]");
-  const progressSensors = section?.querySelectorAll(".metodo__progress-sensor");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!section || !steps?.length || !progressSensors?.length || reducedMotion || !("IntersectionObserver" in window)) return;
+  if (!section || !steps?.length || reducedMotion) return;
 
-  const setActiveStep = (activeStep) => {
+  let activeIndex = -1;
+  let frameRequest;
+
+  const setActiveStep = (nextIndex) => {
+    const normalizedIndex = Math.min(Math.max(nextIndex, 0), steps.length - 1);
+    if (normalizedIndex === activeIndex && section.classList.contains("metodo--ready")) return;
+
     steps.forEach((step, index) => {
-      const isActive = step === activeStep;
+      const isActive = index === normalizedIndex;
       step.dataset.active = String(isActive);
       if (isActive) step.setAttribute("aria-current", "step");
       else step.removeAttribute("aria-current");
-      if (isActive) section.dataset.activeStep = String(index + 1);
+      if (isActive) section.dataset.activeStep = String(normalizedIndex + 1);
     });
+    activeIndex = normalizedIndex;
   };
 
-  const observer = new IntersectionObserver(() => {
-    const viewportCenter = window.innerHeight / 2;
-    const completedTransitions = [...progressSensors]
-      .filter((sensor) => sensor.getBoundingClientRect().top <= viewportCenter)
-      .length;
-    setActiveStep(steps[Math.min(completedTransitions, steps.length - 1)]);
-  }, { rootMargin: "-38% 0px -38% 0px", threshold: 0 });
+  const updateProgress = () => {
+    frameRequest = undefined;
+
+    const bounds = section.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    // Em seções curtas, espera até que todo o bloco esteja visível. Em seções
+    // maiores que a viewport, inicia quando o topo finalmente alcança a janela.
+    const startPosition = Math.max(0, viewportHeight - bounds.height);
+    const hasReachedSection = bounds.top <= startPosition;
+
+    if (!hasReachedSection) {
+      setActiveStep(0);
+      return;
+    }
+
+    const progress = Math.min(1, Math.max(0, (startPosition - bounds.top) / bounds.height));
+    setActiveStep(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
+  };
+
+  const requestProgressUpdate = () => {
+    if (!frameRequest) frameRequest = window.requestAnimationFrame(updateProgress);
+  };
 
   section.classList.add("metodo--ready");
-  setActiveStep(steps[0]);
-  progressSensors.forEach((sensor) => observer.observe(sensor));
+  setActiveStep(0);
+  requestProgressUpdate();
 
-  window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+  window.addEventListener("scroll", requestProgressUpdate, { passive: true });
+  window.addEventListener("resize", requestProgressUpdate, { passive: true });
+  window.addEventListener("pagehide", () => {
+    if (frameRequest) window.cancelAnimationFrame(frameRequest);
+    window.removeEventListener("scroll", requestProgressUpdate);
+    window.removeEventListener("resize", requestProgressUpdate);
+  }, { once: true });
 })();
 
 // Relacionamento: só promove destinos externos explicitamente validados.
@@ -534,10 +671,54 @@
 
   const createEvidence = (entry, index) => {
     const article = document.createElement("article");
-    article.className = `prova__evidence ${index === 0 ? "prova__evidence--feature" : ""} ${entry.image ? "prova__evidence--with-image" : ""}`;
+    article.className = `prova__evidence ${entry.type === "result" ? "prova__evidence--metrics" : ""} ${entry.image ? "prova__evidence--with-image" : ""}`;
     article.dataset.proofType = entry.type;
 
     const marker = createText("p", "prova__marker font-geist-mono", `Evidência ${String(index + 1).padStart(2, "0")}`);
+
+    if (entry.type === "result") {
+      const record = document.createElement("header");
+      record.className = "prova__record";
+      record.dataset.proofReveal = "";
+
+      const recordCode = createText("span", "prova__record-code font-geist-mono", `Registro / ${String(index + 1).padStart(2, "0")}`);
+      const recordStatus = document.createElement("span");
+      recordStatus.className = "prova__record-status font-geist-mono";
+      recordStatus.append(document.createElement("i"), createText("span", "", "Validado"));
+      record.append(recordCode, recordStatus);
+
+      const content = document.createElement("div");
+      content.className = "prova__content";
+      content.dataset.proofReveal = "";
+      content.append(marker, createText("h3", "prova__evidence-title font-manrope", entry.title));
+      content.append(createText("p", "prova__context", entry.context));
+
+      const facts = document.createElement("dl");
+      facts.className = "prova__facts";
+      entry.facts.forEach((fact, factIndex) => {
+        const item = document.createElement("div");
+        item.className = "prova__fact";
+        item.dataset.proofReveal = "";
+
+        const factMeta = document.createElement("div");
+        factMeta.className = "prova__fact-meta";
+        factMeta.append(
+          createText("span", "prova__fact-index font-geist-mono", String(factIndex + 1).padStart(2, "0")),
+          createText("dt", "prova__fact-label font-geist-mono", fact.label),
+          createText("span", "prova__fact-pulse", ""),
+        );
+        item.append(
+          factMeta,
+          createText("dd", "prova__fact-value", fact.value),
+          createText("p", "prova__fact-description", fact.description),
+        );
+        facts.append(item);
+      });
+
+      article.append(record, content, facts);
+      return article;
+    }
+
     const content = document.createElement("div");
     content.className = "prova__content";
     content.dataset.proofReveal = "";
@@ -599,13 +780,13 @@
   layout.className = "prova__layout";
   const intro = document.createElement("header");
   intro.className = "prova__intro";
-  const eyebrow = createText("p", "prova__eyebrow font-geist-mono", "05 / Evidência documentada");
-  const title = createText("h2", "prova__title font-manrope", "Contexto antes de conclusão.");
+  const eyebrow = createText("p", "prova__eyebrow font-geist-mono", "05 / Prova institucional");
+  const title = createText("h2", "prova__title font-manrope", entries[0].title);
   title.id = "prova-title";
   intro.append(
     eyebrow,
     title,
-    createText("p", "prova__summary", "Cada registro publicado identifica sua origem, autorização e contexto."),
+    createText("p", "prova__summary", "Dados de trajetória, capacidade e perfil de atendimento apresentados com rastreabilidade institucional."),
   );
 
   const evidenceList = document.createElement("div");
