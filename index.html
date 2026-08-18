@@ -14,13 +14,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" type="image/webp" href="assets/video/frames/frame-000001.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="style.css" />
+    <script>
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=5" />
 
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script defer src="proof-data.js"></script>
-    <script defer src="contact-data.js"></script>
-    <script defer src="script.js"></script>
+    <script defer src="proof-data.js?v=5"></script>
+    <script defer src="contact-data.js?v=5"></script>
+    <script defer src="script.js?v=5"></script>
   </head>
   <body class="no-js is-loading">
     <div class="site-preloader" role="status" aria-live="polite" aria-label="Preparando o site">
@@ -420,6 +427,68 @@
         </div>
       </section>
 
+      <section class="prova" id="prova" data-nav-theme="light" aria-labelledby="prova-title">
+        <div class="prova__layout">
+          <div class="prova__intro" data-proof-reveal>
+            <div class="prova__eyebrow-wrapper">
+              <span class="prova__pulse"></span>
+              <p class="prova__eyebrow font-geist-mono">05 / Prova institucional</p>
+            </div>
+            <h2 class="prova__title font-manrope" id="prova-title">Indicadores institucionais <span>validados.</span></h2>
+            <p class="prova__summary">Dados de trajetória, capacidade e perfil de atendimento apresentados com rastreabilidade institucional.</p>
+          </div>
+
+          <div class="prova__evidence-list" data-proof-list>
+            <article class="prova__evidence-card" data-proof-reveal>
+              <div class="prova__card-top">
+                <div class="prova__card-badge">
+                  <span class="prova__record-code font-geist-mono">Registro / 01</span>
+                  <span class="prova__record-status font-geist-mono"><i></i><span>Validado</span></span>
+                </div>
+                <p class="prova__card-date font-geist-mono">Validação institucional · 2026</p>
+              </div>
+
+              <dl class="prova__facts">
+                <div class="prova__fact">
+                  <div class="prova__fact-meta">
+                    <span class="prova__fact-index font-geist-mono">01</span>
+                    <dt class="prova__fact-label font-geist-mono">Experiência</dt>
+                  </div>
+                  <dd class="prova__fact-value font-manrope">+16 anos</dd>
+                  <p class="prova__fact-description">Experiência declarada como validada.</p>
+                </div>
+
+                <div class="prova__fact">
+                  <div class="prova__fact-meta">
+                    <span class="prova__fact-index font-geist-mono">02</span>
+                    <dt class="prova__fact-label font-geist-mono">Projetos viáveis</dt>
+                  </div>
+                  <dd class="prova__fact-value font-manrope">+R$ 100 milhões</dd>
+                  <p class="prova__fact-description">Volume declarado em projetos viáveis.</p>
+                </div>
+
+                <div class="prova__fact">
+                  <div class="prova__fact-meta">
+                    <span class="prova__fact-index font-geist-mono">03</span>
+                    <dt class="prova__fact-label font-geist-mono">Faixa de atendimento</dt>
+                  </div>
+                  <dd class="prova__fact-value font-manrope">R$ 2M a R$ 300M</dd>
+                  <p class="prova__fact-description">Empresas com receita anual nessa faixa.</p>
+                </div>
+              </dl>
+
+              <footer class="prova__source font-geist-mono">
+                <div class="prova__source-tag">
+                  <span class="prova__source-label">Fonte:</span>
+                  <cite>Validação fornecida pelo solicitante</cite>
+                </div>
+                <span class="prova__source-reference">Registro de validação institucional — 2026-08-13</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="contato" id="contato" data-nav-theme="dark" aria-labelledby="contato-title" aria-describedby="contato-summary contato-status">
         <div class="contato__ambient" aria-hidden="true">
           <div class="contato__grid"></div>
@@ -447,11 +516,6 @@
               <li><a href="https://www.instagram.com/inovvacapital_group/" target="_blank" rel="noopener noreferrer">@inovvacapital_group <span aria-hidden="true">↗</span><span class="sr-only"> — abre no Instagram em uma nova guia</span></a></li>
               <li><a href="https://www.instagram.com/doutordasfinancas/" target="_blank" rel="noopener noreferrer">@doutordasfinancas <span aria-hidden="true">↗</span><span class="sr-only"> — abre no Instagram em uma nova guia</span></a></li>
             </ul>
-          </div>
-
-          <div class="contato__signature" data-contato-reveal>
-            <img src="assets/design-system/assets/inovva-logo-light.png" width="869" height="263" loading="lazy" decoding="async" alt="Inovva Group" />
-            <p>Uma conversa começa com clareza.</p>
           </div>
         </div>
       </section>
