@@ -1,6 +1,11 @@
 (() => {
   "use strict";
 
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+
   const preloader = document.querySelector(".site-preloader");
   if (!preloader) return;
 
@@ -36,6 +41,7 @@
   });
 
   const finishLoading = () => {
+    window.scrollTo(0, 0);
     preloader.setAttribute("aria-hidden", "true");
     document.body.classList.remove("is-loading");
     window.setTimeout(() => preloader.remove(), 650);
@@ -73,23 +79,24 @@
   const narrative = document.querySelector(".hero__narrative");
   const narrativeCards = narrative?.querySelectorAll(".hero__narrative-card");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
   if (!hero || !canvas || !narrative || !narrativeCards || !window.gsap || !window.ScrollTrigger) return;
 
   const { gsap, ScrollTrigger } = window;
-  const context = canvas.getContext("2d", { alpha: false });
+  const context = canvas.getContext("2d", { alpha: false, desynchronized: true });
   const frames = new Array(FRAME_COUNT);
   const queuedFrames = new Set();
   const frameQueue = [];
-  const MAX_CONCURRENT_LOADS = 6;
+  const MAX_CONCURRENT_LOADS = isMobile ? 3 : 5;
   const FRAME_STEP = isMobile ? 4 : 1;
-  const NEARBY_FRAME_COUNT = isMobile ? 5 : 18;
+  const NEARBY_FRAME_COUNT = isMobile ? 4 : 10;
   const NARRATIVE_CARD_COUNT = narrativeCards.length;
   let activeLoads = 0;
   let currentFrame = 0;
   let lastRenderedFrame = -1;
   let lastNarrativeState = -1;
+  let lastPreloadTarget = -1;
   let scrollPlayback;
   let parallaxPlayback;
   let resizeObserver;
@@ -114,33 +121,75 @@
     return isMobile ? clampFrame(Math.round(frameIndex / FRAME_STEP) * FRAME_STEP) : frameIndex;
   };
 
+  const getNearestLoadedFrame = (targetIndex) => {
+    if (frames[targetIndex]) return frames[targetIndex];
+    const maxSearch = isMobile ? 40 : 25;
+    for (let distance = 1; distance <= maxSearch; distance += 1) {
+      const prev = targetIndex - distance;
+      if (prev >= 0 && frames[prev]) return frames[prev];
+      const next = targetIndex + distance;
+      if (next < FRAME_COUNT && frames[next]) return frames[next];
+    }
+    return frames[0] || null;
+  };
+
+  const getCanvasDimensions = () => {
+    const rect = canvas.getBoundingClientRect();
+    const width = rect.width || canvas.clientWidth || canvas.parentElement?.clientWidth || window.innerWidth;
+    const height = rect.height || canvas.clientHeight || canvas.parentElement?.clientHeight || window.innerHeight;
+    return { width, height };
+  };
+
   const drawCover = (image) => {
-    const { width, height } = canvas.getBoundingClientRect();
+    if (!image) return;
+    const { width, height } = getCanvasDimensions();
+    if (width <= 0 || height <= 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    const pixelWidth = Math.max(1, Math.round(width * dpr));
+    const pixelHeight = Math.max(1, Math.round(height * dpr));
+
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
     const imageWidth = image.naturalWidth || image.width;
     const imageHeight = image.naturalHeight || image.height;
+    if (!imageWidth || !imageHeight) return;
+
     const scale = Math.max(width / imageWidth, height / imageHeight);
     const drawWidth = imageWidth * scale;
     const drawHeight = imageHeight * scale;
     const offsetX = (width - drawWidth) / 2;
     const offsetY = (height - drawHeight) / 2;
 
-    context.clearRect(0, 0, width, height);
     context.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
   };
 
   const renderFrame = (index, force = false) => {
     const frameIndex = getPlaybackFrame(index);
-    const image = frames[frameIndex];
-
     currentFrame = frameIndex;
-    if (!image) {
+
+    const exactImage = frames[frameIndex];
+    const imageToDraw = exactImage || getNearestLoadedFrame(frameIndex);
+
+    if (!imageToDraw) {
       queueFrame(frameIndex, true);
       return;
     }
-    if (!force && frameIndex === lastRenderedFrame) return;
 
-    drawCover(image);
-    lastRenderedFrame = frameIndex;
+    if (!force && frameIndex === lastRenderedFrame && exactImage) return;
+
+    drawCover(imageToDraw);
+    if (exactImage) {
+      lastRenderedFrame = frameIndex;
+    }
+
+    if (!exactImage) {
+      queueFrame(frameIndex, true);
+    }
   };
 
   const updateNarrative = (progress) => {
@@ -161,7 +210,10 @@
   const pumpFrameQueue = () => {
     while (activeLoads < MAX_CONCURRENT_LOADS && frameQueue.length) {
       const frameIndex = frameQueue.shift();
-      if (frames[frameIndex]) continue;
+      if (frames[frameIndex]) {
+        queuedFrames.delete(frameIndex);
+        continue;
+      }
 
       activeLoads += 1;
       const image = new Image();
@@ -169,7 +221,11 @@
       image.onload = () => {
         frames[frameIndex] = image;
         activeLoads -= 1;
-        if (frameIndex === currentFrame) renderFrame(frameIndex, true);
+        queuedFrames.delete(frameIndex);
+
+        if (frameIndex === currentFrame || Math.abs(frameIndex - currentFrame) <= (isMobile ? 4 : 2)) {
+          renderFrame(currentFrame, true);
+        }
         pumpFrameQueue();
       };
       image.onerror = () => {
@@ -186,37 +242,71 @@
     if (frames[frameIndex] || queuedFrames.has(frameIndex)) return;
 
     queuedFrames.add(frameIndex);
-    priority ? frameQueue.unshift(frameIndex) : frameQueue.push(frameIndex);
+    if (priority) {
+      frameQueue.unshift(frameIndex);
+    } else {
+      frameQueue.push(frameIndex);
+    }
     pumpFrameQueue();
   };
 
   const preloadNearbyFrames = (index) => {
-    for (let offset = NEARBY_FRAME_COUNT; offset >= 1; offset -= 1) {
-      queueFrame(index - (offset * FRAME_STEP), true);
-      queueFrame(index + (offset * FRAME_STEP), true);
+    const center = getPlaybackFrame(index);
+    if (Math.abs(center - lastPreloadTarget) < (isMobile ? 3 : 2)) return;
+    lastPreloadTarget = center;
+
+    queueFrame(center, true);
+    for (let offset = 1; offset <= NEARBY_FRAME_COUNT; offset += 1) {
+      queueFrame(center + (offset * FRAME_STEP), false);
+      queueFrame(center - (offset * FRAME_STEP), false);
     }
-    queueFrame(index, true);
   };
 
   const resizeCanvas = () => {
-    const { width, height } = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const { width, height } = getCanvasDimensions();
+    if (width <= 0 || height <= 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     const pixelWidth = Math.max(1, Math.round(width * dpr));
     const pixelHeight = Math.max(1, Math.round(height * dpr));
 
-    if (canvas.width === pixelWidth && canvas.height === pixelHeight) return;
+    if (canvas.width === pixelWidth && canvas.height === pixelHeight) {
+      renderFrame(currentFrame, true);
+      return;
+    }
 
     canvas.width = pixelWidth;
     canvas.height = pixelHeight;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    lastRenderedFrame = -1;
     renderFrame(currentFrame, true);
   };
 
+  // Carrega permanentemente o Frame 0
+  const initialFrame = new Image();
+  initialFrame.decoding = "async";
+  initialFrame.onload = () => {
+    frames[0] = initialFrame;
+    if (currentFrame === 0 || lastRenderedFrame === -1) {
+      renderFrame(0, true);
+    }
+  };
+  initialFrame.src = FRAME_PATH(0);
+
+  // Se o reload ocorreu já com scroll abaixo, completa a intro imediatamente
+  if (window.scrollY > 80) {
+    intro.progress(1);
+  }
+
   resizeCanvas();
-  queueFrame(0, true);
   preloadNearbyFrames(0);
   updateNarrative(0);
+
+  // Pré-carrega keyframes distribuídos estrategicamente após início
+  window.setTimeout(() => {
+    const step = isMobile ? 32 : 18;
+    for (let i = 0; i < FRAME_COUNT; i += step) {
+      queueFrame(i, false);
+    }
+  }, 250);
 
   if (!reducedMotion) {
     const sequence = { frame: 0, progress: 0 };
@@ -230,8 +320,22 @@
         end: "+=165%",
         pin: true,
         pinSpacing: true,
-        scrub: 0.6,
+        scrub: isMobile ? 0.35 : 0.55,
         anticipatePin: 1,
+        onEnterBack: () => {
+          resizeCanvas();
+          const frameIndex = getPlaybackFrame(sequence.frame);
+          renderFrame(frameIndex, true);
+        },
+        onLeaveBack: () => {
+          resizeCanvas();
+          renderFrame(0, true);
+        },
+        onRefresh: () => {
+          resizeCanvas();
+          const frameIndex = getPlaybackFrame(sequence.frame);
+          renderFrame(frameIndex, true);
+        },
       },
       onUpdate: () => {
         updateNarrative(sequence.progress);
@@ -252,6 +356,12 @@
       },
     });
   }
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY <= 10 && currentFrame === 0) {
+      renderFrame(0, true);
+    }
+  }, { passive: true });
 
   if ("ResizeObserver" in window) {
     resizeObserver = new ResizeObserver(resizeCanvas);
@@ -598,206 +708,24 @@
   window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
 })();
 
-// Prova institucional: a seção não existe sem evidências com origem e aprovação identificáveis.
-// Para publicar, defina window.INOVVA_PROOF_DATA antes deste arquivo. Nenhum dado é inferido aqui.
+// Prova institucional: gerencia a revelação suave da seção e dados validados
 (() => {
   "use strict";
 
-  const proofData = window.INOVVA_PROOF_DATA || { evidence: [] };
-  const hasText = (value) => typeof value === "string" && value.trim().length > 0;
-  const isApprovedSource = (source) => (
-    source?.status === "approved"
-    && hasText(source?.label)
-    && hasText(source?.reference)
-    && hasText(source?.context)
-  );
-  const isSafeWebp = (image) => (
-    !image
-    || (
-      hasText(image?.src)
-      && /^assets\/.+\.webp(?:[?#].*)?$/i.test(image.src)
-      && hasText(image?.alt)
-      && Number.isFinite(image?.width)
-      && Number.isFinite(image?.height)
-    )
-  );
-  const isValidFact = (fact) => hasText(fact?.label) && hasText(fact?.value) && hasText(fact?.description);
-  const isValidEvidence = (item) => (
-    item?.status === "approved"
-    && hasText(item?.id)
-    && hasText(item?.title)
-    && hasText(item?.context)
-    && isApprovedSource(item?.source)
-    && isSafeWebp(item?.image)
-    && ["case", "testimonial", "result"].includes(item?.type)
-    && (item.type !== "testimonial" || (hasText(item?.quote) && hasText(item?.attribution)))
-    && (item.type !== "result" || (Array.isArray(item?.facts) && item.facts.length > 0 && item.facts.every(isValidFact)))
-  );
-
-  const entries = Array.isArray(proofData?.evidence) ? proofData.evidence.filter(isValidEvidence) : [];
-  const idsAreUnique = new Set(entries.map((entry) => entry.id)).size === entries.length;
-  if (!entries.length || !idsAreUnique) return;
-
-  const main = document.querySelector("main");
-  if (!main) return;
-
-  const createText = (tagName, className, value) => {
-    const element = document.createElement(tagName);
-    if (className) element.className = className;
-    element.textContent = value;
-    return element;
-  };
-
-  const createSource = (source) => {
-    const footer = document.createElement("footer");
-    footer.className = "prova__source font-geist-mono";
-    footer.append(createText("span", "prova__source-label", "Fonte"));
-
-    const citation = document.createElement("cite");
-    citation.textContent = source.label;
-    footer.append(citation);
-
-    if (hasText(source.date)) {
-      const time = document.createElement("time");
-      time.dateTime = source.date;
-      time.textContent = source.date;
-      footer.append(time);
+  // Garante que não haja seções duplicadas no DOM
+  const sections = document.querySelectorAll(".prova");
+  if (sections.length > 1) {
+    for (let i = 1; i < sections.length; i += 1) {
+      sections[i].remove();
     }
+  }
 
-    footer.append(createText("span", "prova__source-reference", source.reference));
-    footer.append(createText("span", "prova__source-context", source.context));
-    return footer;
-  };
+  const section = document.querySelector("#prova");
+  if (!section) return;
 
-  const createEvidence = (entry, index) => {
-    const article = document.createElement("article");
-    article.className = `prova__evidence ${entry.type === "result" ? "prova__evidence--metrics" : ""} ${entry.image ? "prova__evidence--with-image" : ""}`;
-    article.dataset.proofType = entry.type;
-
-    const marker = createText("p", "prova__marker font-geist-mono", `Evidência ${String(index + 1).padStart(2, "0")}`);
-
-    if (entry.type === "result") {
-      const record = document.createElement("header");
-      record.className = "prova__record";
-      record.dataset.proofReveal = "";
-
-      const recordCode = createText("span", "prova__record-code font-geist-mono", `Registro / ${String(index + 1).padStart(2, "0")}`);
-      const recordStatus = document.createElement("span");
-      recordStatus.className = "prova__record-status font-geist-mono";
-      recordStatus.append(document.createElement("i"), createText("span", "", "Validado"));
-      record.append(recordCode, recordStatus);
-
-      const content = document.createElement("div");
-      content.className = "prova__content";
-      content.dataset.proofReveal = "";
-      content.append(marker, createText("h3", "prova__evidence-title font-manrope", entry.title));
-      content.append(createText("p", "prova__context", entry.context));
-
-      const facts = document.createElement("dl");
-      facts.className = "prova__facts";
-      entry.facts.forEach((fact, factIndex) => {
-        const item = document.createElement("div");
-        item.className = "prova__fact";
-        item.dataset.proofReveal = "";
-
-        const factMeta = document.createElement("div");
-        factMeta.className = "prova__fact-meta";
-        factMeta.append(
-          createText("span", "prova__fact-index font-geist-mono", String(factIndex + 1).padStart(2, "0")),
-          createText("dt", "prova__fact-label font-geist-mono", fact.label),
-          createText("span", "prova__fact-pulse", ""),
-        );
-        item.append(
-          factMeta,
-          createText("dd", "prova__fact-value", fact.value),
-          createText("p", "prova__fact-description", fact.description),
-        );
-        facts.append(item);
-      });
-
-      article.append(record, content, facts);
-      return article;
-    }
-
-    const content = document.createElement("div");
-    content.className = "prova__content";
-    content.dataset.proofReveal = "";
-    content.append(marker, createText("h3", "prova__evidence-title font-manrope", entry.title));
-    content.append(createText("p", "prova__context", entry.context));
-
-    if (entry.type === "testimonial") {
-      const quote = document.createElement("blockquote");
-      quote.className = "prova__quote";
-      quote.append(createText("p", "", entry.quote));
-      quote.append(createText("footer", "prova__attribution", entry.attribution));
-      content.append(quote);
-    }
-
-    if (entry.type === "result") {
-      const facts = document.createElement("dl");
-      facts.className = "prova__facts";
-      entry.facts.forEach((fact) => {
-        const item = document.createElement("div");
-        item.append(
-          createText("dt", "prova__fact-label font-geist-mono", fact.label),
-          createText("dd", "prova__fact-value", fact.value),
-          createText("p", "prova__fact-description", fact.description),
-        );
-        facts.append(item);
-      });
-      content.append(facts);
-    }
-
-    content.append(createSource(entry.source));
-    article.append(content);
-
-    if (entry.image) {
-      const figure = document.createElement("figure");
-      figure.className = "prova__figure";
-      figure.dataset.proofReveal = "";
-      const image = document.createElement("img");
-      image.src = entry.image.src;
-      image.alt = entry.image.alt;
-      image.width = entry.image.width;
-      image.height = entry.image.height;
-      image.loading = "lazy";
-      image.decoding = "async";
-      figure.append(image);
-      if (hasText(entry.image.caption)) figure.append(createText("figcaption", "prova__caption", entry.image.caption));
-      article.prepend(figure);
-    }
-
-    return article;
-  };
-
-  const section = document.createElement("section");
-  section.className = "prova";
-  section.id = "prova";
-  section.dataset.navTheme = "light";
-  section.setAttribute("aria-labelledby", "prova-title");
-
-  const layout = document.createElement("div");
-  layout.className = "prova__layout";
-  const intro = document.createElement("header");
-  intro.className = "prova__intro";
-  const eyebrow = createText("p", "prova__eyebrow font-geist-mono", "05 / Prova institucional");
-  const title = createText("h2", "prova__title font-manrope", entries[0].title);
-  title.id = "prova-title";
-  intro.append(
-    eyebrow,
-    title,
-    createText("p", "prova__summary", "Dados de trajetória, capacidade e perfil de atendimento apresentados com rastreabilidade institucional."),
-  );
-
-  const evidenceList = document.createElement("div");
-  evidenceList.className = "prova__evidence-list";
-  entries.forEach((entry, index) => evidenceList.append(createEvidence(entry, index)));
-  layout.append(intro, evidenceList);
-  section.append(layout);
-  main.insertBefore(section, document.querySelector("#contato"));
-  window.INOVVA_PROOF_DATA = proofData;
-
+  document.body.classList.remove("no-js");
   const reveal = () => section.classList.add("prova--visible");
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
     reveal();
     return;
@@ -807,7 +735,8 @@
     if (!entries.some((entry) => entry.isIntersecting)) return;
     reveal();
     currentObserver.disconnect();
-  }, { threshold: 0.14 });
+  }, { threshold: 0.12 });
+
   observer.observe(section);
   window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
 })();
