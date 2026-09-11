@@ -3,6 +3,10 @@
 
 html { background: #02041D; scroll-padding-top: 6rem; }
 
+@media (min-width: 981px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 body {
   min-width: 320px;
   margin: 0;
@@ -758,13 +762,17 @@ body:not(.no-js) .contato.contato--visible .contato__action { transition-delay: 
 .site-footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.2rem 0 1.4rem; border-top: 1px solid rgba(244, 247, 248, .13); }
 .site-footer__bottom p { margin: 0; color: rgba(244, 247, 248, .5); font-size: .5rem; letter-spacing: .13em; text-transform: uppercase; }
 
+@media (pointer: coarse) {
+  .hero__layout { height: auto; }
+}
+
 @media (max-width: 980px) {
   .site-nav--desktop { display: none; }
   .site-menu-toggle { display: inline-flex; }
   .no-js .site-nav--desktop { display: flex; margin-left: auto; }
   .no-js .site-menu-toggle { display: none; }
   .hero { overflow: clip; }
-  .hero__layout { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 7rem; padding-bottom: 13rem; }
+  .hero__layout { height: auto; grid-template-columns: 1fr; gap: 1.5rem; padding-top: 7rem; padding-bottom: 13rem; }
   .hero__content { padding-top: 0; }
   .hero__title { max-width: 45rem; }
   .hero__visual { min-height: 100%; margin: 0; }

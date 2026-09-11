@@ -1,11 +1,6 @@
 (() => {
   "use strict";
 
-  if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-  }
-  window.scrollTo(0, 0);
-
   const preloader = document.querySelector(".site-preloader");
   if (!preloader) return;
 
@@ -41,7 +36,6 @@
   });
 
   const finishLoading = () => {
-    window.scrollTo(0, 0);
     preloader.setAttribute("aria-hidden", "true");
     document.body.classList.remove("is-loading");
     window.setTimeout(() => preloader.remove(), 650);
@@ -78,8 +72,7 @@
   const canvas = document.querySelector("#scroll-sequence-canvas");
   const narrative = document.querySelector(".hero__narrative");
   const narrativeCards = narrative?.querySelectorAll(".hero__narrative-card");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const isMobile = window.matchMedia("(max-width: 980px), (pointer: coarse)").matches;
 
   if (!hero || !canvas || !narrative || !narrativeCards || !window.gsap || !window.ScrollTrigger) return;
 
@@ -97,12 +90,11 @@
   let lastRenderedFrame = -1;
   let lastNarrativeState = -1;
   let lastPreloadTarget = -1;
-  let scrollPlayback;
-  let parallaxPlayback;
+  const playbackMedia = window.gsap.matchMedia();
   let resizeObserver;
 
   gsap.registerPlugin(ScrollTrigger);
-  if (isMobile) ScrollTrigger.config({ ignoreMobileResize: true });
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const revealElements = hero.querySelectorAll("[data-reveal]");
   gsap.set(revealElements, { autoAlpha: 0, y: 22 });
@@ -308,20 +300,32 @@
     }
   }, 250);
 
-  if (!reducedMotion) {
+  // Pin only on wide screens with a precise pointer. Mobile keeps native flow,
+  // including after rotation or a breakpoint change.
+  playbackMedia.add({
+    desktop: "(min-width: 981px) and (pointer: fine)",
+    native: "(max-width: 980px), (pointer: coarse), (pointer: none)",
+    reduced: "(prefers-reduced-motion: reduce)",
+  }, ({ conditions }) => {
+    if (conditions.reduced) {
+      renderFrame(0, true);
+      updateNarrative(0);
+      return;
+    }
+    const shouldPin = conditions.desktop;
     const sequence = { frame: 0, progress: 0 };
-    scrollPlayback = gsap.to(sequence, {
+    gsap.to(sequence, {
       frame: FRAME_COUNT - 1,
       progress: 1,
       ease: "none",
       scrollTrigger: {
         trigger: hero,
         start: "top top",
-        end: "+=165%",
-        pin: true,
-        pinSpacing: true,
-        scrub: isMobile ? 0.35 : 0.55,
-        anticipatePin: 1,
+        end: shouldPin ? "+=165%" : "bottom top",
+        pin: shouldPin,
+        pinSpacing: shouldPin,
+        scrub: shouldPin ? 0.55 : true,
+        anticipatePin: shouldPin ? 1 : 0,
         onEnterBack: () => {
           resizeCanvas();
           const frameIndex = getPlaybackFrame(sequence.frame);
@@ -345,7 +349,7 @@
       },
     });
 
-    parallaxPlayback = gsap.to("[data-parallax]", {
+    if (shouldPin) gsap.to("[data-parallax]", {
       yPercent: -4,
       ease: "none",
       scrollTrigger: {
@@ -355,7 +359,7 @@
         scrub: 0.8,
       },
     });
-  }
+  });
 
   window.addEventListener("scroll", () => {
     if (window.scrollY <= 10 && currentFrame === 0) {
@@ -381,15 +385,13 @@
   window.addEventListener("inovva:assets-ready", refreshScrollTrigger, { once: true });
   if (isMobile) window.addEventListener("orientationchange", handleOrientationChange, { passive: true });
 
-  window.addEventListener("pagehide", () => {
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return;
     resizeObserver?.disconnect();
     window.removeEventListener("inovva:assets-ready", refreshScrollTrigger);
     window.removeEventListener("orientationchange", handleOrientationChange);
-    scrollPlayback?.scrollTrigger?.kill();
-    scrollPlayback?.kill();
-    parallaxPlayback?.scrollTrigger?.kill();
-    parallaxPlayback?.kill();
-  }, { once: true });
+    playbackMedia.revert();
+  });
 })();
 
 // Section Maicon: entrada discreta sem depender de animação para a leitura.
@@ -412,7 +414,7 @@
     if (!entries.some((entry) => entry.isIntersecting)) return;
     reveal();
     currentObserver.disconnect();
-  }, { threshold: 0.14 });
+  }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
 
   observer.observe(section);
 })();
@@ -437,7 +439,7 @@
     if (!entries.some((entry) => entry.isIntersecting)) return;
     reveal();
     currentObserver.disconnect();
-  }, { threshold: 0.14 });
+  }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
 
   observer.observe(section);
 })();
@@ -558,7 +560,7 @@
     if (!entries.some((entry) => entry.isIntersecting)) return;
     reveal();
     currentObserver.disconnect();
-  }, { threshold: 0.14 });
+  }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
 
   observer.observe(section);
 })();
@@ -618,11 +620,12 @@
 
   window.addEventListener("scroll", requestProgressUpdate, { passive: true });
   window.addEventListener("resize", requestProgressUpdate, { passive: true });
-  window.addEventListener("pagehide", () => {
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return;
     if (frameRequest) window.cancelAnimationFrame(frameRequest);
     window.removeEventListener("scroll", requestProgressUpdate);
     window.removeEventListener("resize", requestProgressUpdate);
-  }, { once: true });
+  });
 })();
 
 // Relacionamento: só promove destinos externos explicitamente validados.
@@ -703,9 +706,11 @@
     if (!entries.some((entry) => entry.isIntersecting)) return;
     reveal();
     currentObserver.disconnect();
-  }, { threshold: 0.14 });
+  }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
   observer.observe(section);
-  window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+  window.addEventListener("pagehide", (event) => {
+    if (!event.persisted) observer.disconnect();
+  });
 })();
 
 // Prova institucional: gerencia a revelação suave da seção e dados validados
@@ -735,10 +740,12 @@
     if (!entries.some((entry) => entry.isIntersecting)) return;
     reveal();
     currentObserver.disconnect();
-  }, { threshold: 0.12 });
+  }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
 
   observer.observe(section);
-  window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+  window.addEventListener("pagehide", (event) => {
+    if (!event.persisted) observer.disconnect();
+  });
 })();
 
 // Navbar independente: não participa do Canvas, do preload ou do scrub da Hero.
@@ -751,7 +758,6 @@
   const panel = menu?.querySelector(".site-menu__panel");
   const closeControls = menu?.querySelectorAll("[data-menu-close]");
   const menuLinks = menu?.querySelectorAll("a[href^='#']");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let previouslyFocused;
   let themeObserver;
   let navScrollTrigger;
@@ -772,7 +778,7 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Abrir menu de navegação");
     document.body.classList.remove("is-menu-open");
-    if (restoreFocus) previouslyFocused?.focus();
+    if (restoreFocus) previouslyFocused?.focus({ preventScroll: true });
   };
 
   const openMenu = () => {
@@ -782,7 +788,7 @@
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Fechar menu de navegação");
     document.body.classList.add("is-menu-open");
-    window.requestAnimationFrame(() => focusableElements()[0]?.focus());
+    window.requestAnimationFrame(() => focusableElements()[0]?.focus({ preventScroll: true }));
   };
 
   toggle.addEventListener("click", () => (isOpen() ? closeMenu() : openMenu()));
@@ -833,11 +839,9 @@
     });
   }
 
-  // Mantém o fallback nativo de âncora quando o usuário prefere menos movimento.
-  if (!reducedMotion) document.documentElement.style.scrollBehavior = "smooth";
-
-  window.addEventListener("pagehide", () => {
+  window.addEventListener("pagehide", (event) => {
+    if (event.persisted) return;
     themeObserver?.disconnect();
     navScrollTrigger?.kill();
-  }, { once: true });
+  });
 })();
