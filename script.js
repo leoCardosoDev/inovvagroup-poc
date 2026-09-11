@@ -1,399 +1,3 @@
-(() => {
-  "use strict";
-
-  const preloader = document.querySelector(".site-preloader");
-  if (!preloader) return;
-
-  const waitForImage = (source) => new Promise((resolve) => {
-    if (!source) {
-      resolve();
-      return;
-    }
-
-    const image = new Image();
-    const finish = () => {
-      image.onload = null;
-      image.onerror = null;
-      resolve();
-    };
-
-    image.decoding = "async";
-    image.onload = () => {
-      if (typeof image.decode !== "function") {
-        finish();
-        return;
-      }
-
-      image.decode().catch(() => undefined).finally(finish);
-    };
-    image.onerror = finish;
-    image.src = source;
-
-    if (image.complete) {
-      if (image.naturalWidth) image.onload();
-      else image.onerror();
-    }
-  });
-
-  const finishLoading = () => {
-    preloader.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("is-loading");
-    window.setTimeout(() => preloader.remove(), 650);
-  };
-
-  const pageImagesReady = new Promise((resolve) => {
-    window.requestAnimationFrame(() => {
-      const sources = new Set([
-        "assets/video/frames/frame-000001.webp",
-        ...Array.from(document.images, (image) => image.currentSrc || image.src),
-      ]);
-
-      Promise.all(Array.from(sources, waitForImage)).then(resolve);
-    });
-  });
-
-  const criticalAssets = [pageImagesReady, document.fonts?.ready || Promise.resolve()];
-
-  Promise.race([
-    Promise.all(criticalAssets),
-    new Promise((resolve) => window.setTimeout(resolve, 10000)),
-  ]).then(() => {
-    finishLoading();
-    window.requestAnimationFrame(() => window.dispatchEvent(new Event("inovva:assets-ready")));
-  });
-})();
-
-(() => {
-  "use strict";
-
-  const FRAME_COUNT = 604;
-  const FRAME_PATH = (index) => `assets/video/frames/frame-${String(index + 1).padStart(6, "0")}.webp`;
-  const hero = document.querySelector(".hero");
-  const canvas = document.querySelector("#scroll-sequence-canvas");
-  const narrative = document.querySelector(".hero__narrative");
-  const narrativeCards = narrative?.querySelectorAll(".hero__narrative-card");
-  const isMobile = window.matchMedia("(max-width: 980px), (pointer: coarse)").matches;
-
-  if (!hero || !canvas || !narrative || !narrativeCards || !window.gsap || !window.ScrollTrigger) return;
-
-  const { gsap, ScrollTrigger } = window;
-  const context = canvas.getContext("2d", { alpha: false, desynchronized: true });
-  const frames = new Array(FRAME_COUNT);
-  const queuedFrames = new Set();
-  const frameQueue = [];
-  const MAX_CONCURRENT_LOADS = isMobile ? 3 : 5;
-  const FRAME_STEP = isMobile ? 4 : 1;
-  const NEARBY_FRAME_COUNT = isMobile ? 4 : 10;
-  const NARRATIVE_CARD_COUNT = narrativeCards.length;
-  let activeLoads = 0;
-  let currentFrame = 0;
-  let lastRenderedFrame = -1;
-  let lastNarrativeState = -1;
-  let lastPreloadTarget = -1;
-  const playbackMedia = window.gsap.matchMedia();
-  let resizeObserver;
-
-  gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.config({ ignoreMobileResize: true });
-
-  const revealElements = hero.querySelectorAll("[data-reveal]");
-  gsap.set(revealElements, { autoAlpha: 0, y: 22 });
-
-  const intro = gsap.timeline({ defaults: { ease: "power2.out" } });
-  intro
-    .to(".hero__eyebrow", { autoAlpha: 1, y: 0, duration: 0.7 })
-    .to(".hero__title-line", { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.1 }, "-=0.28")
-    .to([".hero__description", ".hero__actions", ".hero__signals"], { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.1 }, "-=0.35")
-    .from(".hero__sequence-shell", { autoAlpha: 0, x: 38, scale: 0.97, duration: 1.05 }, 0.12)
-    .from([".hero__narrative", ".hero__caption"], { autoAlpha: 0, y: 16, duration: 0.65, stagger: 0.12 }, "-=0.5");
-
-  const clampFrame = (index) => Math.min(FRAME_COUNT - 1, Math.max(0, Math.round(index)));
-  const getPlaybackFrame = (index) => {
-    const frameIndex = clampFrame(index);
-    return isMobile ? clampFrame(Math.round(frameIndex / FRAME_STEP) * FRAME_STEP) : frameIndex;
-  };
-
-  const getNearestLoadedFrame = (targetIndex) => {
-    if (frames[targetIndex]) return frames[targetIndex];
-    const maxSearch = isMobile ? 40 : 25;
-    for (let distance = 1; distance <= maxSearch; distance += 1) {
-      const prev = targetIndex - distance;
-      if (prev >= 0 && frames[prev]) return frames[prev];
-      const next = targetIndex + distance;
-      if (next < FRAME_COUNT && frames[next]) return frames[next];
-    }
-    return frames[0] || null;
-  };
-
-  const getCanvasDimensions = () => {
-    const rect = canvas.getBoundingClientRect();
-    const width = rect.width || canvas.clientWidth || canvas.parentElement?.clientWidth || window.innerWidth;
-    const height = rect.height || canvas.clientHeight || canvas.parentElement?.clientHeight || window.innerHeight;
-    return { width, height };
-  };
-
-  const drawCover = (image) => {
-    if (!image) return;
-    const { width, height } = getCanvasDimensions();
-    if (width <= 0 || height <= 0) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
-    const pixelWidth = Math.max(1, Math.round(width * dpr));
-    const pixelHeight = Math.max(1, Math.round(height * dpr));
-
-    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-      canvas.width = pixelWidth;
-      canvas.height = pixelHeight;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    const imageWidth = image.naturalWidth || image.width;
-    const imageHeight = image.naturalHeight || image.height;
-    if (!imageWidth || !imageHeight) return;
-
-    const scale = Math.max(width / imageWidth, height / imageHeight);
-    const drawWidth = imageWidth * scale;
-    const drawHeight = imageHeight * scale;
-    const offsetX = (width - drawWidth) / 2;
-    const offsetY = (height - drawHeight) / 2;
-
-    context.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
-  };
-
-  const renderFrame = (index, force = false) => {
-    const frameIndex = getPlaybackFrame(index);
-    currentFrame = frameIndex;
-
-    const exactImage = frames[frameIndex];
-    const imageToDraw = exactImage || getNearestLoadedFrame(frameIndex);
-
-    if (!imageToDraw) {
-      queueFrame(frameIndex, true);
-      return;
-    }
-
-    if (!force && frameIndex === lastRenderedFrame && exactImage) return;
-
-    drawCover(imageToDraw);
-    if (exactImage) {
-      lastRenderedFrame = frameIndex;
-    }
-
-    if (!exactImage) {
-      queueFrame(frameIndex, true);
-    }
-  };
-
-  const updateNarrative = (progress) => {
-    const state = Math.min(
-      NARRATIVE_CARD_COUNT - 1,
-      Math.floor(Math.max(0, Math.min(1, progress)) * NARRATIVE_CARD_COUNT),
-    );
-    if (state === lastNarrativeState) return;
-
-    narrative.dataset.active = String(state);
-    narrativeCards.forEach((card, index) => {
-      if (index === state) card.setAttribute("aria-current", "step");
-      else card.removeAttribute("aria-current");
-    });
-    lastNarrativeState = state;
-  };
-
-  const pumpFrameQueue = () => {
-    while (activeLoads < MAX_CONCURRENT_LOADS && frameQueue.length) {
-      const frameIndex = frameQueue.shift();
-      if (frames[frameIndex]) {
-        queuedFrames.delete(frameIndex);
-        continue;
-      }
-
-      activeLoads += 1;
-      const image = new Image();
-      image.decoding = "async";
-      image.onload = () => {
-        frames[frameIndex] = image;
-        activeLoads -= 1;
-        queuedFrames.delete(frameIndex);
-
-        if (frameIndex === currentFrame || Math.abs(frameIndex - currentFrame) <= (isMobile ? 4 : 2)) {
-          renderFrame(currentFrame, true);
-        }
-        pumpFrameQueue();
-      };
-      image.onerror = () => {
-        activeLoads -= 1;
-        queuedFrames.delete(frameIndex);
-        pumpFrameQueue();
-      };
-      image.src = FRAME_PATH(frameIndex);
-    }
-  };
-
-  const queueFrame = (index, priority = false) => {
-    const frameIndex = getPlaybackFrame(index);
-    if (frames[frameIndex] || queuedFrames.has(frameIndex)) return;
-
-    queuedFrames.add(frameIndex);
-    if (priority) {
-      frameQueue.unshift(frameIndex);
-    } else {
-      frameQueue.push(frameIndex);
-    }
-    pumpFrameQueue();
-  };
-
-  const preloadNearbyFrames = (index) => {
-    const center = getPlaybackFrame(index);
-    if (Math.abs(center - lastPreloadTarget) < (isMobile ? 3 : 2)) return;
-    lastPreloadTarget = center;
-
-    queueFrame(center, true);
-    for (let offset = 1; offset <= NEARBY_FRAME_COUNT; offset += 1) {
-      queueFrame(center + (offset * FRAME_STEP), false);
-      queueFrame(center - (offset * FRAME_STEP), false);
-    }
-  };
-
-  const resizeCanvas = () => {
-    const { width, height } = getCanvasDimensions();
-    if (width <= 0 || height <= 0) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
-    const pixelWidth = Math.max(1, Math.round(width * dpr));
-    const pixelHeight = Math.max(1, Math.round(height * dpr));
-
-    if (canvas.width === pixelWidth && canvas.height === pixelHeight) {
-      renderFrame(currentFrame, true);
-      return;
-    }
-
-    canvas.width = pixelWidth;
-    canvas.height = pixelHeight;
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    renderFrame(currentFrame, true);
-  };
-
-  // Carrega permanentemente o Frame 0
-  const initialFrame = new Image();
-  initialFrame.decoding = "async";
-  initialFrame.onload = () => {
-    frames[0] = initialFrame;
-    if (currentFrame === 0 || lastRenderedFrame === -1) {
-      renderFrame(0, true);
-    }
-  };
-  initialFrame.src = FRAME_PATH(0);
-
-  // Se o reload ocorreu já com scroll abaixo, completa a intro imediatamente
-  if (window.scrollY > 80) {
-    intro.progress(1);
-  }
-
-  resizeCanvas();
-  preloadNearbyFrames(0);
-  updateNarrative(0);
-
-  // Pré-carrega keyframes distribuídos estrategicamente após início
-  window.setTimeout(() => {
-    const step = isMobile ? 32 : 18;
-    for (let i = 0; i < FRAME_COUNT; i += step) {
-      queueFrame(i, false);
-    }
-  }, 250);
-
-  // Pin only on wide screens with a precise pointer. Mobile keeps native flow,
-  // including after rotation or a breakpoint change.
-  playbackMedia.add({
-    desktop: "(min-width: 981px) and (pointer: fine)",
-    native: "(max-width: 980px), (pointer: coarse), (pointer: none)",
-    reduced: "(prefers-reduced-motion: reduce)",
-  }, ({ conditions }) => {
-    if (conditions.reduced) {
-      renderFrame(0, true);
-      updateNarrative(0);
-      return;
-    }
-    const shouldPin = conditions.desktop;
-    const sequence = { frame: 0, progress: 0 };
-    gsap.to(sequence, {
-      frame: FRAME_COUNT - 1,
-      progress: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: shouldPin ? "+=165%" : "bottom top",
-        pin: shouldPin,
-        pinSpacing: shouldPin,
-        scrub: shouldPin ? 0.55 : true,
-        anticipatePin: shouldPin ? 1 : 0,
-        onEnterBack: () => {
-          resizeCanvas();
-          const frameIndex = getPlaybackFrame(sequence.frame);
-          renderFrame(frameIndex, true);
-        },
-        onLeaveBack: () => {
-          resizeCanvas();
-          renderFrame(0, true);
-        },
-        onRefresh: () => {
-          resizeCanvas();
-          const frameIndex = getPlaybackFrame(sequence.frame);
-          renderFrame(frameIndex, true);
-        },
-      },
-      onUpdate: () => {
-        updateNarrative(sequence.progress);
-        const frameIndex = getPlaybackFrame(sequence.frame);
-        renderFrame(frameIndex);
-        preloadNearbyFrames(frameIndex);
-      },
-    });
-
-    if (shouldPin) gsap.to("[data-parallax]", {
-      yPercent: -4,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.8,
-      },
-    });
-  });
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY <= 10 && currentFrame === 0) {
-      renderFrame(0, true);
-    }
-  }, { passive: true });
-
-  if ("ResizeObserver" in window) {
-    resizeObserver = new ResizeObserver(resizeCanvas);
-    resizeObserver.observe(canvas);
-  } else {
-    window.addEventListener("resize", resizeCanvas, { passive: true });
-  }
-
-  const refreshScrollTrigger = () => ScrollTrigger.refresh();
-  const handleOrientationChange = () => {
-    window.setTimeout(() => {
-      resizeCanvas();
-      refreshScrollTrigger();
-    }, 180);
-  };
-
-  window.addEventListener("inovva:assets-ready", refreshScrollTrigger, { once: true });
-  if (isMobile) window.addEventListener("orientationchange", handleOrientationChange, { passive: true });
-
-  window.addEventListener("pagehide", (event) => {
-    if (event.persisted) return;
-    resizeObserver?.disconnect();
-    window.removeEventListener("inovva:assets-ready", refreshScrollTrigger);
-    window.removeEventListener("orientationchange", handleOrientationChange);
-    playbackMedia.revert();
-  });
-})();
-
 // Section Maicon: entrada discreta sem depender de animação para a leitura.
 (() => {
   "use strict";
@@ -670,7 +274,7 @@
   action.target = contactData.newContext ? "_blank" : "_self";
   action.rel = contactData.newContext ? "noopener noreferrer" : "";
   action.setAttribute("aria-describedby", "contato-status");
-  status.textContent = contactData.destinationLabel;
+  status.textContent = contactData.destinationLabel + (contactData.newContext ? " em uma nova guia." : ".");
   status.dataset.configured = "true";
 
   const fragment = document.createDocumentFragment();
@@ -760,7 +364,7 @@
   const menuLinks = menu?.querySelectorAll("a[href^='#']");
   let previouslyFocused;
   let themeObserver;
-  let navScrollTrigger;
+  let headerFrame;
 
   if (!header || !toggle || !menu || !panel || !closeControls || !menuLinks) return;
 
@@ -771,9 +375,13 @@
     ...panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
   ].filter((element) => !element.hasAttribute("hidden"));
 
+  const background = document.querySelectorAll(".site-header, main, .site-footer, .skip-link");
+
   const closeMenu = ({ restoreFocus = true } = {}) => {
     if (!isOpen()) return;
     menu.dataset.open = "false";
+    menu.inert = true;
+    background.forEach((element) => { element.inert = false; });
     menu.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Abrir menu de navegação");
@@ -784,6 +392,8 @@
   const openMenu = () => {
     previouslyFocused = document.activeElement;
     menu.dataset.open = "true";
+    menu.inert = false;
+    background.forEach((element) => { element.inert = true; });
     menu.setAttribute("aria-hidden", "false");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Fechar menu de navegação");
@@ -793,7 +403,17 @@
 
   toggle.addEventListener("click", () => (isOpen() ? closeMenu() : openMenu()));
   closeControls.forEach((control) => control.addEventListener("click", () => closeMenu()));
-  menuLinks.forEach((link) => link.addEventListener("click", () => closeMenu({ restoreFocus: false })));
+  menuLinks.forEach((link) => link.addEventListener("click", () => {
+    closeMenu({ restoreFocus: false });
+    const target = document.querySelector(link.hash);
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+  }));
+  window.matchMedia("(min-width: 981px)").addEventListener("change", (event) => {
+    if (event.matches) closeMenu();
+  });
 
   document.addEventListener("keydown", (event) => {
     if (!isOpen()) return;
@@ -829,19 +449,44 @@
     themedSections.forEach((section) => themeObserver.observe(section));
   }
 
-  if (window.ScrollTrigger && document.querySelector(".hero")) {
-    navScrollTrigger = window.ScrollTrigger.create({
-      trigger: ".hero",
-      start: "top top-=10",
-      end: "+=165%",
-      onEnter: () => { header.dataset.scrolled = "true"; },
-      onLeaveBack: () => { delete header.dataset.scrolled; },
-    });
-  }
+  const updateHeader = () => {
+    headerFrame = undefined;
+    if (window.scrollY > 10) header.dataset.scrolled = "true";
+    else delete header.dataset.scrolled;
+  };
+  const requestHeaderUpdate = () => {
+    if (!headerFrame) headerFrame = window.requestAnimationFrame(updateHeader);
+  };
+  window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
+  updateHeader();
 
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) return;
     themeObserver?.disconnect();
-    navScrollTrigger?.kill();
+    window.removeEventListener("scroll", requestHeaderUpdate);
+    if (headerFrame) window.cancelAnimationFrame(headerFrame);
   });
+})();
+
+// Load animation independently so navigation and content never wait for it.
+(() => {
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const connection = navigator.connection;
+  if (motion.matches || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "")) return;
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  const start = async () => {
+    try {
+      await loadScript("assets/vendor/gsap.min.js");
+      await loadScript("assets/vendor/ScrollTrigger.min.js");
+      await loadScript("hero-sequence.js?v=1");
+    } catch { /* The static poster and native navigation remain available. */ }
+  };
+  // Initialize desktop pin geometry promptly, without delaying the page content.
+  start();
 })();

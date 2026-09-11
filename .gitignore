@@ -5,3 +5,6 @@
 CONTEXTO-SITE-INSTITUCIONAL.md
 HOMEPAGE-ARQUITETURA.md
 assets/video/herobackground.mp4
+
+/dist/
+__pycache__/
