@@ -31,7 +31,7 @@ const fs = require('node:fs');
       await page.evaluate(()=>document.fonts.ready);
       const initialFrames=frameRequests;
       const vitals = await page.evaluate(() => window.__vitals);
-      assert(initialFrames <= 2,config.name+' should not preload animation frames before scrolling: '+initialFrames);
+      assert(initialFrames <= (config.reduced || config.noJS || config.blocked ? 1 : 9),config.name+' startup buffer must stay bounded: '+initialFrames);
       assert.equal(await page.locator('h1').count(),1);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.inovvacapitalgroup.com.br/');
       const readGeometry = () => page.evaluate(()=>({height:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,viewport:innerWidth,y:scrollY}));
@@ -39,7 +39,7 @@ const fs = require('node:fs');
       assert(initial.width<=initial.viewport,config.name+' horizontal overflow');
       assert(await page.locator('#hero-title').isVisible());
       if(config.reduced || config.noJS || config.blocked) assert.equal(await page.locator('.pin-spacer').count(),0);
-      else assert.equal(await page.locator('.pin-spacer').count(),config.touch?0:1);
+      else assert.equal(await page.locator('.pin-spacer').count(),config.touch?0:1, config.name + ' pin setup; errors: ' + errors.join('; '));
       for(const y of [400,1200,2400,initial.height,1200,0]) {
         await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),y);
         await page.waitForTimeout(150);

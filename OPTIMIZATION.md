@@ -3,7 +3,7 @@
 ## Problemas encontrados e correções
 
 - O preloader aguardava todas as imagens da página (inclusive lazy) e fontes, podendo bloquear leitura e rolagem por até dez segundos. Foi removido; o conteúdo e o pôster aparecem diretamente no HTML.
-- Havia pré-carregamento de quadros distribuídos pela sequência, antes da interação, e retenção crescente de imagens decodificadas. Agora somente o primeiro quadro é solicitado em repouso; a fila acompanha a posição de rolagem, descarta pedidos pendentes distantes e limita o cache a 10 quadros em mobile ou 16 em desktop, além do primeiro quadro.
+- Havia pré-carregamento de quadros distribuídos pela sequência, antes da interação, e retenção crescente de imagens decodificadas. Agora o primeiro quadro aparece imediatamente e oito quadros próximos são preparados após o carregamento inicial; a fila acompanha a posição de rolagem, descarta pedidos pendentes distantes e limita o cache a 10 quadros em mobile ou 16 em desktop, além do primeiro quadro.
 - Fontes e bibliotecas dependiam de Google Fonts/CDN. Mantidas as famílias e versões, agora locais, com WOFF2, `font-display: swap`, preload da fonte do título e scripts independentes da navegação. O conjunto latino inclui os caracteres portugueses.
 - O canvas não fornecia imagem quando JavaScript ou GSAP falhava. Um pôster HTML decorativo permanece disponível nesses casos e com movimento reduzido/economia de dados.
 - Metadados resumiam a marca a um slogan. Título e descrição agora explicam a consultoria executiva e os serviços. Foram adicionados canonical, robots, sitemap, Open Graph, Twitter Cards, favicon, manifest e imagem de compartilhamento.
@@ -27,7 +27,7 @@ A abordagem GEO prioriza conteúdo rastreável, informações explícitas e rela
 - Sequência: cerca de **126 MiB → 44 MiB** de arquivos (604 quadros preservados). Os originais não entram em `dist/`; o navegador carrega quadros conforme a rolagem.
 - Retrato: aproximadamente **1,4 MiB → 130 KiB**, ou **60 KiB** na variante menor, com `srcset`, `sizes`, dimensões explícitas, lazy loading e decoding assíncrono.
 - Logos: aproximadamente **254 KiB → 79 KiB** para o par, mantendo transparência e proporções.
-- Bibliotecas/fontes locais; nenhum pedido externo na navegação testada. Somente um quadro solicitado antes da rolagem.
+- Bibliotecas/fontes locais; nenhum pedido externo na navegação testada. Preparação inicial limitada a nove quadros, incluindo o pôster; sem espera global.
 - Removidos CSS do preloader, seu JavaScript, a entrada animada que ocultava o título e a transferência de `proof-data.js`, que não era consumido pela interface.
 - Sete cenários funcionais exercitados no Chromium: desktop, celular, tela de 320 px, tablet, movimento reduzido, JavaScript desligado e biblioteca de animação indisponível.
 - Verificados foco/menu, perguntas nativas, ausência de overflow horizontal, estabilidade da altura durante a rolagem, âncoras e leitura do conteúdo.
@@ -35,6 +35,10 @@ A abordagem GEO prioriza conteúdo rastreável, informações explícitas e rela
 - Verificação estática cobre metadados, arquivos referenciados, hierarquia de títulos, IDs, correspondência FAQ/schema, XML, quantidade de quadros e integridade gzip.
 
 As medições locais não substituem dados de usuários reais. Não foi atribuído um score Lighthouse nem declarado atendimento a Core Web Vitals em produção. A acessibilidade automática também não substitui avaliação humana com leitores de tela.
+
+## Ajuste da primeira rolagem
+
+Quando faltava um quadro próximo, o fallback podia retornar ao primeiro quadro mesmo após a animação avançar. Agora mantém a última imagem exibida enquanto o próximo quadro fica disponível. Um buffer inicial de oito quadros distribuídos pelos primeiros 32 prepara o primeiro gesto sem bloquear leitura ou navegação. Imagens são decodificadas antes de entrar na fila de desenho; atualizações são agrupadas em um único desenho por frame, com dimensões do canvas reutilizadas até um resize.
 
 ## Dependências de hospedagem e negócio
 
@@ -44,3 +48,7 @@ As medições locais não substituem dados de usuários reais. Não foi atribuí
 4. Expandir serviços com páginas próprias quando houver conteúdo específico suficiente, casos documentados e autorização para publicar fontes. Evitar páginas quase idênticas para cidades ou palavras-chave.
 5. A comprovação dos indicadores continua sendo a validação institucional já registrada; fontes públicas e casos autorizados podem fortalecer a verificabilidade futura.
 6. Reavaliar a qualidade da sequência em telas muito grandes e dispositivos de pouca memória, usando dados reais para decidir se vale criar outras resoluções ou uma alternativa de vídeo.
+
+## Correção da imagem de compartilhamento
+
+A composição PNG conservava transparência na área do logo, que podia receber fundo branco na prévia e ocultar as letras brancas. A imagem foi renderizada com fundo institucional sólido e exportada como JPEG de 1200 × 630, sem canal alpha. Open Graph, Twitter Cards e JSON-LD usam a nova URL `inovva-group-share-v2.jpg`.

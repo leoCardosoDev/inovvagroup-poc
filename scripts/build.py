@@ -30,11 +30,12 @@ html = (out / 'index.html').read_text()
 html = re.sub(r'<!-- deployment-meta:start -->.*?<!-- deployment-meta:end -->', '', html, flags=re.S)
 meta = f'''<!-- deployment-meta:start -->\n    <link rel="canonical" href="{escape(base)}" />
     <meta property="og:url" content="{escape(base)}" />
-    <meta property="og:image" content="{escape(base)}assets/images/inovva-group-social.png" />
+    <meta property="og:image" content="{escape(base)}assets/images/inovva-group-share-v2.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Inovva Group — identidade institucional" />
-    <meta name="twitter:image" content="{escape(base)}assets/images/inovva-group-social.png" />
+    <meta name="twitter:image" content="{escape(base)}assets/images/inovva-group-share-v2.jpg" />
     <meta name="twitter:image:alt" content="Inovva Group — identidade institucional" />\n    <!-- deployment-meta:end -->'''
 html = html.replace('</head>', meta + '\n  </head>')
 match = re.search(r'(<script type="application/ld\+json" id="structured-data">)(.*?)(</script>)', html, re.S)
@@ -49,7 +50,7 @@ for entity in data['@graph']:
     if entity['@type'] in ['ProfessionalService', 'WebSite', 'WebPage']: entity['url'] = base
     if entity['@type'] == 'ProfessionalService':
         entity['logo'] = base + 'assets/images/icon-192.png'
-        entity['image'] = base + 'assets/images/inovva-group-social.png'
+        entity['image'] = base + 'assets/images/inovva-group-share-v2.jpg'
 html = html[:match.start(2)] + json.dumps(data, ensure_ascii=False, indent=2) + html[match.end(2):]
 (out / 'index.html').write_text(html)
 (out / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: ' + base + 'sitemap.xml\n')

@@ -473,20 +473,12 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const connection = navigator.connection;
   if (motion.matches || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "")) return;
-  const loadScript = (src) => new Promise((resolve, reject) => {
+  // Fetch dependencies together, but execute them in order. This avoids a
+  // three-request waterfall before the desktop scroll geometry is initialized.
+  for (const src of ["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "hero-sequence.js?v=2"]) {
     const script = document.createElement("script");
+    script.async = false;
     script.src = src;
-    script.onload = resolve;
-    script.onerror = reject;
     document.head.append(script);
-  });
-  const start = async () => {
-    try {
-      await loadScript("assets/vendor/gsap.min.js");
-      await loadScript("assets/vendor/ScrollTrigger.min.js");
-      await loadScript("hero-sequence.js?v=1");
-    } catch { /* The static poster and native navigation remain available. */ }
-  };
-  // Initialize desktop pin geometry promptly, without delaying the page content.
-  start();
+  }
 })();

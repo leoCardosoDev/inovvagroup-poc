@@ -28,6 +28,8 @@ A verificação estática usa apenas Python. A verificação de navegador requer
 SITE_URL=http://127.0.0.1:8080/dist/ node scripts/check-site.cjs
 ```
 
+O teste `node scripts/check-hero-buffer.cjs` simula indisponibilidade de quadros durante a rolagem e verifica que a animação mantém a imagem anterior. Para comparar com uma versão antiga, informe o caminho do JavaScript em `HERO_BASELINE`.
+
 Quando necessário, informe `PLAYWRIGHT_MODULE` (caminho do pacote), `CHROMIUM_PATH` (executável) e `AXE_PATH` (axe-core local). O teste verifica desktop, celular, 320 px, tablet, movimento reduzido, ausência de JavaScript e falha de animação. Com axe-core, falha caso sejam detectadas violações. O relatório local é salvo em `/tmp/inovva-audit-results.json`.
 
 ## Conteúdo e mídia
@@ -48,3 +50,5 @@ ffmpeg -y -framerate 30 -i assets/video/frames/frame-%06d.webp -vf scale=1600:-1
 ```
 
 Leia [OPTIMIZATION.md](OPTIMIZATION.md) para resultados e pendências da auditoria.
+
+A imagem de compartilhamento usa JPEG opaco (`assets/images/inovva-group-share-v2.jpg`), composto com o logo original sobre azul institucional. Para regenerá-la com Playwright: `node scripts/render-social.cjs`. Atualize o nome nos metadados e no build ao criar uma nova versão.

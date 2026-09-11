@@ -26,6 +26,10 @@
   const NEARBY_FRAME_COUNT = isMobile ? 2 : 4;
   const NARRATIVE_CARD_COUNT = narrativeCards.length;
   let activeLoads = 0;
+  let lastDrawnImage = null;
+  let pendingImage = null;
+  let paintRequest;
+  let canvasDimensions;
   let currentFrame = 0;
   let lastRenderedFrame = -1;
   let lastNarrativeState = -1;
@@ -47,11 +51,11 @@
     const maxSearch = isMobile ? 40 : 25;
     for (let distance = 1; distance <= maxSearch; distance += 1) {
       const prev = targetIndex - distance;
-      if (prev >= 0 && frames[prev]) return frames[prev];
+      if (prev > 0 && frames[prev]) return frames[prev];
       const next = targetIndex + distance;
       if (next < FRAME_COUNT && frames[next]) return frames[next];
     }
-    return frames[0] || null;
+    return lastDrawnImage || frames[0] || null;
   };
 
   const getCanvasDimensions = () => {
@@ -63,7 +67,7 @@
 
   const drawCover = (image) => {
     if (!image) return;
-    const { width, height } = getCanvasDimensions();
+    const { width, height } = canvasDimensions || getCanvasDimensions();
     if (width <= 0 || height <= 0) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
@@ -87,6 +91,7 @@
     const offsetY = (height - drawHeight) / 2;
 
     context.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
+    lastDrawnImage = image;
     canvas.style.opacity = "1";
   };
 
@@ -104,7 +109,14 @@
 
     if (!force && frameIndex === lastRenderedFrame && exactImage) return;
 
-    drawCover(imageToDraw);
+    // Coalesce scroll and image completion updates into a single canvas paint.
+    if (force || imageToDraw !== lastDrawnImage) {
+      pendingImage = imageToDraw;
+      if (!paintRequest) paintRequest = window.requestAnimationFrame(() => {
+        paintRequest = undefined;
+        drawCover(pendingImage);
+      });
+    }
     if (exactImage) {
       lastRenderedFrame = frameIndex;
     }
@@ -141,7 +153,9 @@
       const image = new Image();
       image.decoding = "async";
       image.fetchPriority = "low";
-      image.onload = () => {
+      image.onload = async () => {
+        // Decode off the drawing path before making a frame eligible for paint.
+        try { await image.decode(); } catch { image.onerror(); return; }
         frames[frameIndex] = image;
         loadedOrder.add(frameIndex);
         while (loadedOrder.size > MAX_CACHED_FRAMES) {
@@ -157,6 +171,7 @@
           renderFrame(currentFrame, true);
         }
         pumpFrameQueue();
+        if (frameIndex === 0) warmup();
       };
       image.onerror = () => {
         failedFrames.add(frameIndex);
@@ -202,7 +217,8 @@
   };
 
   const resizeCanvas = () => {
-    const { width, height } = getCanvasDimensions();
+    canvasDimensions = getCanvasDimensions();
+    const { width, height } = canvasDimensions;
     if (width <= 0 || height <= 0) return;
     const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     const pixelWidth = Math.max(1, Math.round(width * dpr));
@@ -219,16 +235,15 @@
     renderFrame(currentFrame, true);
   };
 
-  // Carrega permanentemente o Frame 0
-  const initialFrame = new Image();
-  initialFrame.decoding = "async";
-  initialFrame.onload = () => {
-    frames[0] = initialFrame;
-    if (currentFrame === 0 || lastRenderedFrame === -1) {
-      renderFrame(0, true);
-    }
+  // Reuse the HTML poster through the same deduplicated loading queue.
+  queueFrame(0, true);
+  // A small startup buffer covers the first scroll gesture without hiding content.
+  // Sparse frames keep the transfer bounded; exact frames follow during playback.
+  const warmup = () => {
+    if (currentFrame !== 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let index = 4; index <= 32; index += 4) queueFrame(index);
   };
-  initialFrame.src = FRAME_PATH(0);
+  // Warmup starts after frame zero is decoded, independently of window.load.
 
   resizeCanvas();
   updateNarrative(0);
@@ -321,6 +336,7 @@
   window.addEventListener("pagehide", (event) => {
     if (event.persisted) return;
     resizeObserver?.disconnect();
+    if (paintRequest) window.cancelAnimationFrame(paintRequest);
     window.removeEventListener("inovva:assets-ready", refreshScrollTrigger);
     window.removeEventListener("orientationchange", handleOrientationChange);
     playbackMedia.revert();
