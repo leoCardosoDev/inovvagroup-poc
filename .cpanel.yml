@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home3/inovacapitalgro/public_html/
+    - python3 scripts/build.py --url https://www.inovvacapitalgroup.com.br/ && /bin/cp -R dist/. "$DEPLOYPATH"
