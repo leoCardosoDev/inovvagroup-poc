@@ -21,7 +21,7 @@ window.INOVVA_CONTACT_DATA = {
     {
       id: "inovva-capital-group",
       label: "@inovvacapital_group",
-      url: "https://www.instagram.com/inovvacapital_group/",
+      url: "https://www.instagram.com/inovvacapitalgroup/",
       description: "Inovva Capital Group",
       status: "validated",
     },
